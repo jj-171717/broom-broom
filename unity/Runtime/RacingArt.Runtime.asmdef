@@ -1,0 +1,5 @@
+{
+    "name": "RacingArt.Runtime",
+    "rootNamespace": "RacingArt",
+    "references": ["Unity.TextMeshPro", "UnityEngine.UI"]
+}

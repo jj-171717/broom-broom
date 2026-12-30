@@ -1,0 +1,10 @@
+{
+    "name": "RacingArt.Tests.EditMode",
+    "rootNamespace": "RacingArt.Tests",
+    "references": ["GUID:d844c20b655949cd8c6057c47b0f2843", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}
