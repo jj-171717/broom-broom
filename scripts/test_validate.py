@@ -1,0 +1,28 @@
+import unittest
+from validate import check_source, check_header
+
+
+class ValidationTests(unittest.TestCase):
+    def test_short_function(self):
+        check_source("void Show()\n{\n    Render();\n}\n", "cs")
+
+    def test_excess_lines(self):
+        source = "void Show()\n{\n" + "    Render();\n" * 15 + "}\n"
+        with self.assertRaises(ValueError):
+            check_source(source, "cs")
+
+    def test_compacted_statements(self):
+        with self.assertRaises(ValueError):
+            check_source("void Show()\n{\n    Stop(); Start();\n}", "cs")
+
+    def test_python_limit(self):
+        with self.assertRaises(ValueError):
+            check_source("def show():\n" + "    render()\n" * 15, "py")
+
+    def test_missing_description(self):
+        with self.assertRaises(ValueError):
+            check_header("---\nname: mobile-racing-art\n---\n")
+
+
+if __name__ == "__main__":
+    unittest.main()

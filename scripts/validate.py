@@ -1,0 +1,80 @@
+"""Offline checks for this repository's simple Markdown and Allman C# layout."""
+import ast
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+METHOD = re.compile(r"^\s*(?:\w+\s+)+\w+\([^;]*\)\s*$")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_header(source):
+    fields = source.split("---\n", 2)
+    require(len(fields) == 3 and not fields[0], "Missing YAML boundaries")
+    lines = fields[1].splitlines()
+    require(len(lines) == 2, "Expected name and description")
+    require(lines[0] == "name: mobile-racing-art", "Incorrect skill name")
+    require(lines[1].startswith("description: Use when "), "Missing trigger")
+    require(30 < len(lines[1]) < 1024, "Check description length")
+    require(len(fields[2].split()) <= 550, "Move details to references")
+
+
+def check_csharp(lines):
+    for index, line in enumerate(lines):
+        require(line.split("//")[0].count(";") <= 1, f"Multiple statements L{index+1}")
+        if not METHOD.fullmatch(line) or line.strip().startswith("if "):
+            continue
+        require(lines[index + 1].strip() == "{", f"Expected opening brace after {line}")
+        depth = 1
+        for end in range(index + 2, len(lines)):
+            depth += lines[end].count("{") - lines[end].count("}")
+            if depth == 0:
+                break
+        require(depth == 0, f"Missing close after {line}")
+        counted = [row for row in lines[index:end] if row.strip() not in ("{", "}")]
+        require(len(counted) <= 15, f"Long method {line}")
+
+
+def check_source(source, language):
+    if language == "cs":
+        check_csharp(source.splitlines())
+        return
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            require(node.end_lineno - node.lineno < 15, f"Long function {node.name}")
+        if isinstance(node, ast.stmt):
+            require(node.col_offset % 4 == 0, f"Check layout L{node.lineno}")
+
+
+def check_links(path):
+    for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+        if target.startswith(("https://", "#")):
+            continue
+        destination = (path.parent / target.split("#")[0]).resolve()
+        require(destination.is_relative_to(ROOT) and destination.is_file(), f"Broken {target}")
+
+
+def validate():
+    check_header((ROOT / "SKILL.md").read_text())
+    for path in ROOT.rglob("*"):
+        if ".git" in path.parts or "raw" in path.parts:
+            continue
+        if path.suffix == ".md":
+            check_links(path)
+        if path.suffix in (".cs", ".py"):
+            check_source(path.read_text(), path.suffix[1:])
+        if path.suffix == ".asmdef":
+            require(json.loads(path.read_text()).get("name"), f"Invalid {path}")
+    for folder in ("Runtime", "Tests/EditMode", "Tests/PlayMode"):
+        require(any((ROOT / "unity" / folder).glob("*.cs")), f"Missing {folder}")
+    print("PASS skill header, local links, source layout and Unity assemblies")
+
+
+if __name__ == "__main__":
+    validate()
