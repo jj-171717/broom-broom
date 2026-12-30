@@ -19,6 +19,19 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_source("def show():\n" + "    render()\n" * 15, "py")
 
+    def test_stacked_python(self):
+        with self.assertRaises(ValueError):
+            check_source("def show():\n    a();b()", "py")
+
+    def test_url_before_stacked_statement(self):
+        with self.assertRaises(ValueError):
+            check_source('void Show()\n{\n    Log("https://x"); Go();\n}', "cs")
+
+    def test_long_multiline_signature(self):
+        source = "void Show(int first,\n    int last)\n{\n" + "    Render();\n" * 14 + "}"
+        with self.assertRaises(ValueError):
+            check_source(source, "cs")
+
     def test_missing_description(self):
         with self.assertRaises(ValueError):
             check_header("---\nname: mobile-racing-art\n---\n")

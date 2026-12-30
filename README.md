@@ -2,15 +2,19 @@
 
 A Codex skill for directing and implementing original Unity 6 URP street racers on Android and iOS. Start with a player action and a road cue. End with the same view at speed, an interruption test and a device budget.
 
-**Sculta is mandatory for all 3D modeling.** Keep editable sources. The skill does not permit Blender for modeling. See the [Sculta workflow](references/sculta.md) for the pinned CLI and [Cinder S brief](briefs/coupe.md) for the design.
+**Sculta is mandatory for all 3D modeling.** See the [Sculta workflow](references/sculta.md) for the pinned CLI and [Cinder S brief](briefs/coupe.md) for the design.
+
+[Cinder S model and views](sample/README.md) · [Evaluation results](evidence/results.md) · [Checks and limitations](evidence/checks.md)
+
+![Cinder S in four Sculta views](sample/preview.png)
 
 ## Install
 
-Use a fresh destination. From the extracted release directory containing SKILL.md, copy the folder into the personal skills directory. Run this from outside that destination. Requires Python 3.10+ for checks.
+Use a fresh destination and Python 3.10+ for checks. The repository is named broom-broom. The skill directory must match its activation name.
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
-cp -R . "$HOME/.agents/skills/mobile-racing-art"
+git clone https://github.com/jj-171717/broom-broom.git "$HOME/.agents/skills/mobile-racing-art"
 cd "$HOME/.agents/skills/mobile-racing-art"
 python3 -B scripts/validate.py
 python3 -B -m unittest discover -s scripts
@@ -32,6 +36,6 @@ For a project-only install, copy the same directory into the project's .agents/s
 
 ## Scope and evidence
 
-This is a skill, an asset study and integration examples. Supply the game's physics, UI artwork, controls, scene loading and platform telemetry. Treat all budgets as proposed experiments. Do not infer native performance from editor or offline checks. The lightweight validator understands this repository's two-line metadata, relative Markdown links and conventional Allman C# layout. It skips raw benchmark answers. For a separate syntax check install tree-sitter 0.27.0 and tree-sitter-c-sharp 0.25.0 and run `python3 scripts/check_csharp.py`. Neither check compiles C#.
+This is a skill, an asset study and integration examples. Supply the game's physics, UI artwork, controls, scene loading and platform telemetry. Treat all budgets as proposed experiments. Do not infer native performance from editor or offline checks. The lightweight validator understands this repository's two-line metadata, relative Markdown links and conventional Allman C# layout. It skips raw benchmark answers. For a separate syntax check install tree-sitter 0.27.0 and tree-sitter-c-sharp 0.25.1 and run `python3 scripts/check_csharp.py`. Neither check compiles C#.
 
 The [self-improving game development skill](https://github.com/jj-171717/self-improving-game-dev/tree/bc1cf64/skills/self-improving-game-dev) informed three checks here — bounded pools, identical runs across frame rates and crash-camera recovery. Its earlier web game did not establish phone results. Keep new lessons in the project's own log with build, reproduction and evidence. See [realistic 3D assets](https://github.com/jj-171717/self-improving-game-dev/tree/bc1cf64/skills/realistic-3d-assets) for upstream inspection practices. Referenced games and third-party tools remain their owners' work. No commercial game assets are bundled.

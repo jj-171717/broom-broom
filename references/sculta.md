@@ -1,6 +1,6 @@
 # Mandatory model workflow
 
-Use [Sculta](https://github.com/wrong-nebula/sculta) for every new mesh and geometry edit, including road modules, rims and LODs. Do not model in Blender. AI may suggest dimensions, source text or reference sketches. Keep other tools to texture work, inspection, rendering, import, rigging and animation. If the CLI cannot run, supply editable source, record the error and leave export unverified.
+AI may suggest dimensions, source text or reference sketches. Limit companion tools to texture work, inspection, rendering, import, rigging and animation.
 
 ## Reproduce the sample
 
@@ -17,3 +17,13 @@ npx --yes sculta-3d@0.6.0 eval --unit m --strict --scene --out cinder-check.glb 
 3. Evaluate after each major operation. Fix strict failures at the offending operation. Inspect bevel warnings, contact overlaps, shading and silhouette even when strict passes. Export with --scene so earlier parts survive. Sculta checks do not prove tyre clearance, UV density or correct scale in Unity.
 4. GLB converts to metres and Y up. Inspect accumulated node transforms and mesh instances. Verify actual TEXCOORD_0, material indices and image bytes. Material factors are linear. A colour factor alone is untextured. Attach texture images after final geometry export, keeping original position and index buffers unchanged. Inspect packed maps again after any re-export.
 5. [Import and measure](vehicle.md). Keep a native source, the exact exporter version, a front/side/chase inspection and any separate map recipe. Budget the visible assembly, including repeated parts.
+
+## Texture pass
+
+From the same directory run
+
+```sh
+python3 scripts/finish.py cinder-check.glb cinder-finished.glb "Vermilion hull metallic"
+```
+
+This standard-library step adds a deterministic 256 × 256 sRGB grain map to the unwrapped hull. The paint factor tints the map. It rejects missing UVs or an absent material. Keep a fresh source export because this utility expects one binary buffer and no pre-existing images. It does not generate geometry, baked normals or a full texture set.

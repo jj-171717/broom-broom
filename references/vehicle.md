@@ -3,7 +3,7 @@
 ## Choose references and author in [Sculta](sculta.md)
 
 - Start from self-shot long-lens front, side, rear and elevated views or licensed dimensional drawings. Align axle centres and ground line across views. Mark near/far perspective errors. Draw three original roof arcs and lamp signatures over a common wheel package. Use AI for alternative sketches or Sculta source scaffolding when permitted. Lock camera, dimensions and seed for revisions. A generated turnaround can put a different door on each side.
-- Treat AI reconstructions and scans as reference research only. Never import generated geometry as a shortcut. Use Sculta for the master, production meshes, variants, props and LODs. Measure how long one corrected wheel arch takes before automating the other three. Review the [tool comparison](research.md) for limitations.
+- Treat AI reconstructions and scans as reference research only. Never import generated geometry as a shortcut. Measure how long one corrected wheel arch takes before automating the other three. Review the [tool comparison](research.md) for limitations.
 - Name every panel, glass insert, lamp and hub. Design sections from measurements. Script repeated rim sectors, UV checks and pivot reports. A procedural solid works for a barrier. A compound shoulder benefits from hand-placed sections.
 
 ## Build in metres

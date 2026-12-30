@@ -1,5 +1,6 @@
 - [x] Freeze protocol
 - [x] Research and baseline
-- [ ] Guides, samples, tests
-- [ ] Paired evaluation and review
-- [ ] Verify and release
+- [x] Guides, samples, tests
+- [x] Paired evaluation and review
+- [x] Verify local release candidate
+- [ ] Push main and test fresh clone of jj-171717/broom-broom

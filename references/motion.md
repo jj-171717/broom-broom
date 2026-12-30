@@ -1,6 +1,6 @@
 # One pose owner per wheel
 
-Use a metre-scale +Z forward, +Y up, +X right root. Keep the visual shell on a sibling of the wheel mounts. Use neutral suspension → steering → spin → mesh correction. Mirror the mesh in the DCC while retaining right-handed pivots. A caliper follows steer and suspension, a disc also follows spin.
+Use a metre-scale +Z forward, +Y up, +X right root. Keep the visual shell on a sibling of the wheel mounts. Use neutral suspension → steering → spin → mesh correction. Mirror the mesh in Sculta while retaining right-handed pivots. A caliper follows steer and suspension, a disc also follows spin.
 
 **Choose one source.** With [WheelCollider.GetWorldPose](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WheelCollider.GetWorldPose.html), apply world position and rotation to an aligned visual pivot. It already includes suspension, steer and roll. With authored or custom physics, feed the [examples](../unity/README.md) per-wheel telemetry instead. Never add visual spin twice.
 

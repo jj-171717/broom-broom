@@ -5,7 +5,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = re.compile(r"^\s*(?:\w+\s+)+\w+\([^;]*\)\s*$")
+METHOD = re.compile(r"^\s*(?:\w+\s+)+\w+\([^;]*$")
+STRINGS = re.compile(r'"(?:\\.|[^"\\])*"')
 
 
 def require(condition, message):
@@ -24,18 +25,25 @@ def check_header(source):
     require(len(fields[2].split()) <= 550, "Move details to references")
 
 
+def method_end(lines, start):
+    opening = start + 1
+    while opening < len(lines) and lines[opening].strip() != "{":
+        opening += 1
+    depth = 1
+    for end in range(opening + 1, len(lines)):
+        depth += lines[end].count("{") - lines[end].count("}")
+        if depth == 0:
+            return end
+    raise ValueError(f"Unmatched braces after L{start+1}")
+
+
 def check_csharp(lines):
-    for index, line in enumerate(lines):
-        require(line.split("//")[0].count(";") <= 1, f"Multiple statements L{index+1}")
+    clean = [STRINGS.sub('""', line).split("//")[0] for line in lines]
+    for index, line in enumerate(clean):
+        require(line.count(";") <= 1, f"Multiple statements L{index+1}")
         if not METHOD.fullmatch(line) or line.strip().startswith("if "):
             continue
-        require(lines[index + 1].strip() == "{", f"Expected opening brace after {line}")
-        depth = 1
-        for end in range(index + 2, len(lines)):
-            depth += lines[end].count("{") - lines[end].count("}")
-            if depth == 0:
-                break
-        require(depth == 0, f"Missing close after {line}")
+        end = method_end(clean, index)
         counted = [row for row in lines[index:end] if row.strip() not in ("{", "}")]
         require(len(counted) <= 15, f"Long method {line}")
 
@@ -45,11 +53,13 @@ def check_source(source, language):
         check_csharp(source.splitlines())
         return
     tree = ast.parse(source)
+    seen = set()
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             require(node.end_lineno - node.lineno < 15, f"Long function {node.name}")
         if isinstance(node, ast.stmt):
-            require(node.col_offset % 4 == 0, f"Check layout L{node.lineno}")
+            require(node.lineno not in seen, f"Multiple statements L{node.lineno}")
+            seen.add(node.lineno)
 
 
 def check_links(path):

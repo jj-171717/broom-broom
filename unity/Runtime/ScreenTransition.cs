@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("RacingArt.Tests.PlayMode")]
+
 namespace RacingArt
 {
     [DisallowMultipleComponent]
@@ -69,9 +71,19 @@ namespace RacingArt
 
         private void Update()
         {
+            Advance(Time.unscaledDeltaTime);
+        }
+
+        internal void Advance(float elapsedSeconds)
+        {
             if (IsSettled)
                 return;
-            raceAlpha = Mathf.MoveTowards(raceAlpha, Destination, Time.unscaledDeltaTime / durationSeconds);
+            if (durationSeconds <= 0f)
+            {
+                Settle();
+                return;
+            }
+            raceAlpha = Mathf.MoveTowards(raceAlpha, Destination, elapsedSeconds / durationSeconds);
             Render();
         }
 

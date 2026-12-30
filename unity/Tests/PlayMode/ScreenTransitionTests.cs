@@ -44,9 +44,8 @@ namespace RacingArt.Tests
             Time.timeScale = 0f;
             transition.ShowRace(true);
             AssertInput(false, false);
-            float deadline = Time.realtimeSinceStartup + 1f;
-            yield return new WaitUntil(() => race.alpha > 0f || Time.realtimeSinceStartup >= deadline);
-            Assert.That(race.alpha, Is.GreaterThan(0f));
+            transition.Advance(0.04f);
+            Assert.That(race.alpha, Is.EqualTo(0.5f).Within(0.001f));
             float alphaBeforeReversal = race.alpha;
             transition.ShowRace(false);
             Assert.That(race.alpha, Is.EqualTo(alphaBeforeReversal));
@@ -60,10 +59,9 @@ namespace RacingArt.Tests
         public IEnumerator TappingRaceTwicePreservesProgressAndInputOwnership()
         {
             transition.ShowRace();
-            float deadline = Time.realtimeSinceStartup + 1f;
-            yield return new WaitUntil(() => race.alpha > 0f || Time.realtimeSinceStartup >= deadline);
+            transition.Advance(0.04f);
+            Assert.That(race.alpha, Is.EqualTo(0.5f).Within(0.001f));
             float alphaBeforeSecondTap = race.alpha;
-            Assert.That(alphaBeforeSecondTap, Is.GreaterThan(0f));
             transition.ShowRace();
             Assert.That(race.alpha, Is.EqualTo(alphaBeforeSecondTap));
             yield return new WaitForSecondsRealtime(0.2f);
@@ -94,8 +92,7 @@ namespace RacingArt.Tests
         {
             GraphicRaycaster raycaster = AddRaycaster();
             Image gameplay = AddImage(raycaster.transform, "Gameplay");
-            Image shield = AddImage(raycaster.transform, "Input shield");
-            transition.SetInputShield(shield);
+            Image shield = AddTransparentShield(raycaster.transform);
             yield return null;
             Assert.That(TopHit(raycaster), Is.SameAs(gameplay.gameObject));
             transition.ShowRace();
@@ -115,6 +112,15 @@ namespace RacingArt.Tests
             transition.enabled = false;
             Assert.That(TopHit(raycaster), Is.SameAs(gameplay.gameObject));
             Assert.That(transition.RaceOwnsInput, Is.False);
+        }
+
+        private Image AddTransparentShield(Transform parent)
+        {
+            Image shield = AddImage(parent, "Input shield");
+            shield.color = Color.clear;
+            shield.canvasRenderer.cullTransparentMesh = false;
+            transition.SetInputShield(shield);
+            return shield;
         }
 
         private GraphicRaycaster AddRaycaster()
