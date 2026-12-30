@@ -18,3 +18,7 @@ From a clean copy run the [README checks](../README.md), then follow the [integr
 Codex coordinated. GPT-6.3-Astra set the art direction and wrote the briefs. GPT-6-Luna checked existing work, lessons and technical sources. GPT-6.2-Sol built the Sculta model and Unity components. Separate fresh Sol sessions scored paired answers and reviewed source. The named models ran through scoped agents, with the coordinator handling integration, checks and release. A discarded earlier study was excluded when Sculta became mandatory. The final model was authored from Sculta source.
 
 Used Astra Team dedfa66, self-improving-game-dev and realistic-3d-assets bc1cf64, installed Mobile Games and Unity Testing, and Superpowers writing-skills and test-driven-development. No phone measurements were transferred from those references. See [evaluation](results.md) for prompts, raw outputs and limitations.
+
+## Release installation
+
+GitHub reported the public main branch at jj-171717/broom-broom. A fresh clone of e02817f into a temporary .agents/skills/mobile-racing-art directory passed the structural validator, 15 offline tests and the parser check on 50 C# methods. The pinned Sculta CLI and finish script rebuilt the textured GLB and quad preview byte for byte. Automatic skill discovery in a newly launched Codex client remains unverified.
