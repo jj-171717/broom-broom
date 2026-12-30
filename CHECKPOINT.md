@@ -1,5 +1,5 @@
 - [x] Freeze protocol
-- [ ] Research and baseline
+- [x] Research and baseline
 - [ ] Guides, samples, tests
 - [ ] Paired evaluation and review
 - [ ] Verify and release
