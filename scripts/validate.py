@@ -71,10 +71,11 @@ def check_links(path):
 
 
 def check_look(brief):
-    parts = brief.split("## Must read at phone size\n", 1)
+    visible = re.sub(r"<!--.*?-->|```.*?```", "", brief, flags=re.S)
+    parts = visible.split("## Must read at phone size\n", 1)
     require(len(parts) == 2, "Vehicle brief needs a phone-size look list")
-    features = re.findall(r"^- \[[ x]\] ", parts[1].split("\n## ")[0], re.M)
-    require(len(features) >= 3, "Name at least three features that must read")
+    features = re.findall(r"^- \[[ x]\] ", re.split(r"\n#{1,6} ", parts[1])[0], re.M)
+    require(3 <= len(features) <= 6, "Name three to six features that must read")
 
 
 def validate():

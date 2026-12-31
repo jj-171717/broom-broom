@@ -3,7 +3,7 @@
 | Check | Observation |
 |---|---|
 | Entry point | Local install copy, front matter, relative links and Unity assembly JSON checked by scripts/validate.py |
-| Python 3 | 15 passing cases covering the checker, independent motion arithmetic and texture finish |
+| Python 3 | 16 passing cases covering the checker, independent motion arithmetic and texture finish |
 | C# | 50 methods parsed by tree-sitter with no syntax errors or length/statement violations. This checks source structure only. |
 | Unity | 11 EditMode and 5 PlayMode cases supplied. No Unity editor or licensed player runner available. C# compilation, import, rendering and test discovery remain unverified. |
 | Mobile | No connected Android or iOS device. No frame rates, energy, heat, memory, touch or accessibility results measured. |

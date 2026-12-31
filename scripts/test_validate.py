@@ -43,7 +43,10 @@ class LookGateTests(unittest.TestCase):
     def test_vehicle_brief_names_what_must_be_seen(self):
         check_look(self.BRIEF)
         for broken in ("# Car\n", self.BRIEF.replace("- [ ] three\n", ""),
-                       "# Car\n- [ ] one\n- [ ] two\n- [ ] three\n"):
+                       "# Car\n- [ ] one\n- [ ] two\n- [ ] three\n",
+                       self.BRIEF + "- [ ] more\n" * 4,
+                       self.BRIEF.replace("- [ ] one", "<!--\n- [ ] one") + "-->\n",
+                       self.BRIEF.replace("- [ ] three\n", "\n# Other\n- [ ] three\n")):
             with self.assertRaises(ValueError):
                 check_look(broken)
 

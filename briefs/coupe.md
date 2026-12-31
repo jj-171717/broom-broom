@@ -10,7 +10,8 @@ Use metallic vermilion paint, restrained glossy highlights, smoky glass over a v
 
 - [ ] Long bonnet, rearward cabin and short raised deck in side view
 - [ ] Rear haunches clearly wider than the glasshouse
-- [ ] Split headlamp pockets and two horizontal rear lamps
-- [ ] Open dark five-spoke wheels, not solid discs
+- [ ] Two swept headlamp pockets
+- [ ] Two horizontal rear lamps split by a broad vermilion bridge
+- [ ] Dark split five-spoke wheels, not solid discs
 
 **Pass** when side, front three-quarter and rear chase captures show grounded tyres, clean arch gaps, distinct glazing and readable lamp shapes. At phone size the chase view must retain the tapered cabin, wide shoulders and central paint bridge. Inspect LOD swaps in motion for changes to those shapes.
