@@ -1,0 +1,14 @@
+{
+ "day": {
+  "opening_centre": 76,
+  "road_inside": 99,
+  "portal_frame": 198,
+  "pass": true
+ },
+ "night": {
+  "opening_centre": 78,
+  "road_inside": 123,
+  "portal_frame": 177,
+  "pass": true
+ }
+}

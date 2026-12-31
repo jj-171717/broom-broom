@@ -25,4 +25,4 @@ description: Use when designing, implementing or reviewing realistic street-raci
 | Cost | [Mobile](references/mobile.md) | Repeatable hot run with recorded percentiles |
 | Precedents | [Research](references/research.md) | Distinguish documented techniques from proposals |
 
-When using a team, Astra decides the brief and accepts the actual views. Luna checks sources, counts and device logs. Sol owns one bounded change with a failing case and rerun. A fresh reviewer tries the entry point, checks the diff and flags severity, reproduction and missing evidence before acceptance. Use available equivalents transparently. With one agent disclose self-review. Keep one writer per file and heavy runs sequential.
+When using a team, the director decides the brief and accepts the actual views. A scout checks sources, counts and device logs. A builder owns one bounded change with a failing case and rerun. A fresh reviewer tries the entry point, checks the diff and flags severity, reproduction and missing evidence before acceptance. Use available equivalents transparently. With one agent disclose self-review. Keep one writer per file and heavy runs sequential.

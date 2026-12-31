@@ -14,7 +14,7 @@ def compare(reference_path, render_path, output):
     page = Image.new("RGB", (reference.width * 3, reference.height))
     for index, tile in enumerate((reference, pasted, overlay)):
         page.paste(tile.convert("RGB"), (index * reference.width, 0))
-    page.crop((0, int(page.height * 0.45), page.width, int(page.height * 0.9))).save(output)
+    page.save(output)
 
 
 if __name__ == "__main__":

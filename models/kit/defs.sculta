@@ -4,7 +4,7 @@ def painted(m) = m | mat("Body paint", color=paint, metallic=0.56, roughness=0.2
 def trim(m) = m | mat("Satin graphite", color=graphite, metallic=0.22, roughness=0.43)
 def chrome(m) = m | mat("Bright metal", color=(0.72,0.74,0.76), metallic=0.9, roughness=0.18)
 def rubber(m) = m | mat("Rough black rubber", color=(0.045,0.048,0.053), roughness=0.87)
-def glass(m) = m | mat("Smoke glazing", color=(0.16,0.21,0.26), metallic=0.1, roughness=0.08, alpha=0.62)
+def glass(m) = m | mat("Smoke glazing", color=(0.16,0.21,0.26), metallic=0.1, roughness=0.08, alpha=0.42)
 
 # Body cross-section: b floor, s shoulder, h fender crest, c centre deck.
 def side_points(w,b,s,h) = [(0.855*w,b+0.026), (0.928*w,b+0.082), (0.948*w,b+0.153), (0.963*w,s-0.108), (0.991*w,s-0.052), (w,s-0.016), (0.989*w,s+0.020), (0.952*w,s+0.054), (0.870*w,h-0.033), (0.700*w,h)]

@@ -77,6 +77,11 @@ def residuals(values, names, spec, car_size):
     return np.array(out)
 
 
+def fit_path(source):
+    name = source.stem.removesuffix("_landmarks") + "_fit.json"
+    return source.with_name(name)
+
+
 def solve(spec):
     names, initial, car_size = start(spec)
     fit = least_squares(residuals, initial, args=(names, spec, car_size), loss="soft_l1")
@@ -95,7 +100,7 @@ def solve(spec):
 if __name__ == "__main__":
     source = Path(sys.argv[1])
     result = solve(json.loads(source.read_text()))
-    source.with_name(source.stem.replace("landmarks", "fit") + ".json").write_text(json.dumps(result, indent=1) + "\n")
+    fit_path(source).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({"car": result["car"], "rms_error_px": result["rms_error_px"],
                       "cameras": {k: [np.round(v["position"], 2).tolist(), round(v["focal_px"])]
                                   for k, v in result["cameras"].items()}}))

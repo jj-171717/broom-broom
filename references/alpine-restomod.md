@@ -17,8 +17,17 @@ wheels with polished lips and studs, two large and two small front lamps, side p
 
 Run commands from the repository root. Needs Node 18+, Blender 4.x, Python 3.10+ with NumPy, SciPy and Pillow.
 
-1. **Measure the photos.** Follow [the method](modeling-method.md). Result here: track ±0.86 m, tyre radius
-   0.335 m, lamps at ±0.73 m and 0.57 m high, wheelbase fixed at 2.40 m.
+**You can rebuild this car from the repository. You cannot repeat its measurement or overlay:** those used private
+photos that are not included. For your own car, supply three or more photos and write your own landmark file.
+Steps 2 to 10 explain the finished source, so copy `alpine.sculta` as the starting template.
+
+Before step 1, download the CC0 [snowy_field sky](https://polyhaven.com/a/snowy_field) 2K HDR to
+`renders/hdri/snowy_field_2k.hdr`. The match and snow renders both load it.
+
+**The outline gate is not passed yet.** The glasshouse, face, body surface, tail and ski rack visibly differ.
+
+1. **Measure the photos.** Follow [the method](modeling-method.md). The solver gave track ±0.878 m and tyre radius
+   0.329 m. The model uses ±0.862 and 0.335, adjusted by hand. Wheelbase is assumed to be 2.40 m, not measured.
 2. **Set hard points** at the top of the car file: paint, wheel size, track, axle, wheel style, seats, mirror.
 3. **Loft the narrow core** from `stations`: (forward position, half-width, floor, shoulder, crest, centre).
 4. **Add fenders and haunches** with `sweep` along a `bezier`, using `scales` for thickness, joined by `smooth_add`.
@@ -32,8 +41,7 @@ Run commands from the repository root. Needs Node 18+, Blender 4.x, Python 3.10+
 12. **Compare:** `blender -b -P scripts/render_match.py -- method/alpine_fit.json alpine renders/match`, then
     `python3 scripts/compare.py PHOTO renders/match/alpine_front34_match.png renders/overlay.png`
 13. **Check:** `python3 -B scripts/check_clearance.py alpine`
-14. **Show it in snow:** `python3 -B scripts/build_env.py`, download the CC0
-    [snowy_field sky](https://polyhaven.com/a/snowy_field) 2K HDR to `renders/hdri/`, then
+14. **Show it in snow:** `python3 -B scripts/build_env.py`, then
     `blender -b -P scripts/render_winter.py -- renders/winter`. Set `DRAFT=1` while iterating.
 
 ## Still to improve

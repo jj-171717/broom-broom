@@ -1,6 +1,6 @@
 {
- "vesper": {
-  "samples": 48,
+ "vesper_lod0": {
+  "samples": 72,
   "failed": 0,
   "tightest": {
    "corner": "fr",
@@ -12,8 +12,21 @@
   },
   "failures": []
  },
- "kronen": {
+ "vesper_lod1": {
   "samples": 72,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "shell",
+   "state": "CLEAR",
+   "gap_m": 0.0156
+  },
+  "failures": []
+ },
+ "kronen_lod0": {
+  "samples": 108,
   "failed": 0,
   "tightest": {
    "corner": "fr",
@@ -25,8 +38,21 @@
   },
   "failures": []
  },
- "hansa": {
-  "samples": 72,
+ "kronen_lod1": {
+  "samples": 108,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "shell",
+   "state": "CLEAR",
+   "gap_m": 0.0094
+  },
+  "failures": []
+ },
+ "hansa_lod0": {
+  "samples": 108,
   "failed": 0,
   "tightest": {
    "corner": "fr",
@@ -38,8 +64,21 @@
   },
   "failures": []
  },
- "alpine": {
-  "samples": 72,
+ "hansa_lod1": {
+  "samples": 108,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "shell",
+   "state": "CLEAR",
+   "gap_m": 0.0227
+  },
+  "failures": []
+ },
+ "alpine_lod0": {
+  "samples": 108,
   "failed": 0,
   "tightest": {
    "corner": "fr",
@@ -48,6 +87,19 @@
    "obstacle": "flare_fr",
    "state": "CLEAR",
    "gap_m": 0.0164
+  },
+  "failures": []
+ },
+ "alpine_lod1": {
+  "samples": 108,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "flare_fr",
+   "state": "CLEAR",
+   "gap_m": 0.0147
   },
   "failures": []
  }

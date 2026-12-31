@@ -12,15 +12,17 @@ Pass each gate before starting the next. Show the person the overlay, not only t
 2. **Measure.** Mark the same points in each photo: wheel hubs, tyre ground contacts, lamp centres, mirror,
    tail lamps, plate, roof peak. Write them to a JSON file like [this one](../method/alpine_landmarks.json), then run
    `python3 scripts/fit_reference.py FILE` (needs NumPy and SciPy). It solves each camera and the car's hard
-   points together, with the wheelbase fixed for scale. Treat an error above about 1% of image width as a
-   mislabelled point.
+   points together, with the wheelbase fixed for scale. The error only shows how well the same
+   hand-picked points agree. It does not validate the car, and a bad label can hide in a free camera. Judge the
+   overlay. In the JSON, x is right, y is negative forwards, z is up. A label starting `-` or `+` mirrors x,
+   `pose` is a rough camera position, and `priors` hold a guessed value and how far it may move.
 3. **Blockout.** Loft only a narrow core. Sweep each fender and haunch as its own tapered volume and join them
    with `smooth_add(volume, r, voxel_size=0.017)`. Cut wheel wells and intakes after blending, then `decimate`.
    Gate: `scripts/render_match.py`, then `scripts/compare.py`. The outline must follow the photo.
 4. **Surface.** Look at the reflections from the matched cameras. Flat patches, ridges and pinches show there first.
 5. **Parts.** Glass, arches, lamps, grille, wheels, then luggage. Overlay again after each group.
 6. **Light.** Coated paint and an image-based sky. Without both, dark paint reads black.
-7. **Prove it fits.** `scripts/check_clearance.py`, then `blender -b -P scripts/check_exports.py`.
+7. **Prove it fits.** `scripts/check_clearance.py` (samples body and arches only), then `blender -b -P scripts/check_exports.py`.
 
 ## What went wrong here, so check for it
 

@@ -1,0 +1,30 @@
+# Night-capable road: asphalt, markings, an underpass you can see through, then a right-hand bend.
+# The car sits at the origin and drives towards -Y.
+units("m")
+def bend(y) = 0.0022*pow(max(0,-y-62),2)
+def ys(a,b,step) = [a-step*i for i in range(0,floor((a-b)/step)+1)]
+def band(x0,x1,z,a,b) = sheet([[(x0+bend(y),y,z),(x1+bend(y),y,z)] for y in ys(a,b,3.0)],t=0.02)
+asphalt = band(-5.2,5.2,0,21,-204) | mat("Asphalt",color=(0.045,0.048,0.055),roughness=0.55)
+ground = band(-60,-5.3,-0.04,21,-204) | add(band(5.3,60,-0.04,21,-204)) | mat("Verge",color=(0.06,0.085,0.045),roughness=0.95)
+def marking(m) = m | mat("Road paint",color=(0.82,0.84,0.80),roughness=0.4,emissive=(0.8,0.82,0.78),emissive_strength=0.12)
+edge_l = band(-4.85,-4.65,0.015,21,-204) | marking()
+edge_r = band(4.65,4.85,0.015,21,-204) | marking()
+dashes = union([box(0.16,3.0,0.012,at=(bend(12-9*i),12-9*i,0.022)) for i in range(0,24)]) | marking()
+# Underpass from y -34 to -54. The portal is pale so the dark mouth never reads as a wall.
+def concrete(m,name,c) = m | mat(name,color=(c,c*0.98,c*0.94),roughness=0.8)
+walls = union([box(0.6,20,5.2,at=(s*6.1,-44,2.6)) for s in [-1,1]]) | concrete("Tunnel wall",0.20)
+deck = box(14,20,1.0,at=(0,-44,5.7)) | concrete("Bridge deck",0.26)
+portal = union([box(1.0,0.5,6.2,at=(-6.6,-33.9,3.1)), box(1.0,0.5,6.2,at=(6.6,-33.9,3.1)), box(14.2,0.5,0.9,at=(0,-33.9,5.65))]) | concrete("Portal frame",0.62)
+tube_lights = union([box(0.10,2.4,0.10,at=(s*5.72,-36.5-4.2*i,3.9)) for i in range(0,5) for s in [-1,1]]) | mat("Tunnel lamp",color=(1.0,0.78,0.45),emissive=(1.0,0.74,0.40),emissive_strength=7.0)
+kerb_glow = union([box(0.08,19,0.14,at=(s*5.75,-44,0.42)) for s in [-1,1]]) | mat("Wall guide",color=(0.9,0.92,0.9),emissive=(0.85,0.9,0.95),emissive_strength=1.2)
+# Bend warning: chevrons on the outside (left) of the right-hand bend.
+def chevron(y) = union([box(0.14,0.06,0.62,at=(-6.2+bend(y)+0.18,y,1.35),rot=(0,35,0)), box(0.14,0.06,0.62,at=(-6.2+bend(y)+0.18,y,0.93),rot=(0,-35,0))])
+chevrons = union([chevron(-66-7*i) for i in range(0,7)]) | mat("Chevron",color=(1.0,0.62,0.02),emissive=(1.0,0.55,0.0),emissive_strength=2.5)
+posts = union([box(0.14,0.14,0.9,at=(s*5.7+bend(y),y,0.45)) for y in ys(15,-200,7.0) for s in [-1,1] if y > -33 or y < -55]) | concrete("Marker post",0.5)
+reflectors = union([box(0.16,0.05,0.14,at=(s*5.7+bend(y),y+0.09,0.78)) for y in ys(15,-200,7.0) for s in [-1,1] if y > -33 or y < -55]) | mat("Reflector",color=(1.0,0.75,0.3),emissive=(1.0,0.7,0.25),emissive_strength=3.0)
+lamp_poles = union([cyl(0.10,6.5,segs=8) | move(7.0+bend(y),y,3.25) for y in ys(6,-190,28.0)]) | concrete("Lamp pole",0.12)
+lamp_heads = union([box(1.2,0.3,0.14,at=(6.5+bend(y),y,6.5)) for y in ys(6,-190,28.0)]) | mat("Street lamp",color=(1.0,0.76,0.42),emissive=(1.0,0.72,0.38),emissive_strength=8.0)
+def hill(x,y,h,r) = cone(r,0.5,h,segs=14) | move(x,y,h/2-0.3)
+hills_near = union([hill(s*(24+3*(i%3))+bend(-30*i),-30*i,7+(i*5)%6,11) for i in range(0,7) for s in [-1,1]]) | mat("Near hill",color=(0.035,0.07,0.045),roughness=0.95)
+hills_far = union([hill(-90+26*i+40,-235,24+(i*7)%13,22) for i in range(0,7)]) | mat("Far ridge",color=(0.09,0.13,0.20),roughness=0.95)
+portal_strip = union([box(11.4,0.08,0.16,at=(0,-33.6,5.45)), box(0.16,0.08,5.0,at=(-6.15,-33.6,2.8)), box(0.16,0.08,5.0,at=(6.15,-33.6,2.8))]) | mat("Portal light",color=(0.75,0.88,1.0),emissive=(0.70,0.85,1.0),emissive_strength=2.5)

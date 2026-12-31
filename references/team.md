@@ -8,7 +8,7 @@ independent and the user accepts the extra usage.
 | [Car researcher](../agents/car-researcher.md) | research notes | Dimensions have sources; unknowns are marked |
 | Director | art brief and landmarks | Gates and hard points are written |
 | Body | `models/cars/NAME.sculta` | Overlay outline follows the reference |
-| Wheels | `models/cars/NAME.extra` | Clearance passes at every pose |
+| Wheels | `models/kit/wheels.sculta` and `models/cars/NAME.extra` | Clearance passes at every pose |
 | Scenery | `models/env/SET.sculta` | Set builds in strict mode |
 | Fresh reviewer | nothing | Opens renders and overlays, lists faults |
 

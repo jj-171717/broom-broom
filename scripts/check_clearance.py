@@ -1,4 +1,8 @@
-"""Sample tyre clearance to body, liners and arches over steering and suspension travel."""
+"""Sample tyre clearance to the body, liners and arches only.
+
+Three heights (bump, ride, droop) and front steering at 0, 16 and 32 degrees each way. It does not test
+splitters, pipes, sills or anything between the sampled poses.
+"""
 import json
 import re
 import subprocess
@@ -26,7 +30,7 @@ def queries(parts):
     for corner in CORNERS:
         obstacles = ["shell"] + [part for part in parts if re.fullmatch(f"(flare|arch|liner)_{corner}", part)]
         angles = STEER if corner.startswith("f") else (0,)
-        for number, (travel, angle) in enumerate((t, a) for t in (BUMP, DROOP) for a in angles):
+        for number, (travel, angle) in enumerate((t, a) for t in (BUMP, 0.0, DROOP) for a in angles):
             name = f"_probe_{corner}_{number}"
             text += probe(name, corner, travel, angle)
             text += "".join(f"clearance({name},{other})\n" for other in obstacles)
@@ -34,8 +38,8 @@ def queries(parts):
     return text, labels
 
 
-def measure(car):
-    body = source(car, 0)
+def measure(car, lod):
+    body = source(car, lod)
     parts = re.findall(r"^(\w+) =", body, re.MULTILINE)
     text, labels = queries(parts)
     result = subprocess.run(SCULTA + ["-"], input=body + "\n" + text, text=True, capture_output=True)
@@ -54,7 +58,7 @@ def summarise(rows):
 
 
 if __name__ == "__main__":
-    report = {car: summarise(measure(car)) for car in sys.argv[1:] or CARS}
+    report = {f"{car}_lod{lod}": summarise(measure(car, lod)) for car in sys.argv[1:] or CARS for lod in (0, 1)}
     (ROOT / "evidence" / "clearance.json").write_text(json.dumps(report, indent=1) + "\n")
     for car, item in report.items():
         print(car, item["samples"], "samples,", item["failed"], "failed, tightest", item["tightest"])
