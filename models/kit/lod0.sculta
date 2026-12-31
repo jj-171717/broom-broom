@@ -1,0 +1,10 @@
+# Garage tier. Full curve resolution.
+units("m")
+smooth(44)
+seg = 56
+steps = 3
+twin = 0
+lace = 0
+studs = 28
+seat_color = (0.11,0.125,0.145)
+mirror_drop = 0.055

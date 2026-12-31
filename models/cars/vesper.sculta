@@ -1,0 +1,68 @@
+# Vesper R: original rear-weighted track coupe. Art direction in briefs/garage.md.
+paint = (0.78,0.46,0.025)
+rim_color = (0.42,0.43,0.45)
+caliper_color = (0.55,0.03,0.03)
+wheel_r = 0.352
+rim_r = 0.250
+wheel_z = 0.352
+track = 0.805
+axle = 1.23
+spokes = 5
+spoke_w = 0.036
+twin = 1
+seat_y = 0.05
+seat_z = 0.56
+dash_y = -0.55
+mirror_at = (0.86,-0.55,0.95)
+stations = [(-2.37,0.74,0.30,0.55,0.74,0.74), (-2.30,0.84,0.22,0.60,0.80,0.80), (-2.00,0.92,0.17,0.66,0.86,0.86), (-1.63,0.955,0.12,0.72,0.92,0.91), (-1.23,0.960,0.12,0.75,0.93,0.90), (-0.83,0.925,0.12,0.70,0.88,0.86), (-0.45,0.890,0.12,0.66,0.82,0.80), (0.30,0.890,0.12,0.66,0.83,0.81), (0.75,0.905,0.12,0.68,0.90,0.85), (1.23,0.930,0.12,0.70,0.87,0.78), (1.63,0.915,0.13,0.66,0.81,0.72), (2.05,0.830,0.17,0.54,0.69,0.62), (2.20,0.720,0.24,0.46,0.58,0.55)]
+glass_st = [(-1.62,0.50,0.89,0.915), (-1.30,0.62,0.86,1.03), (-0.95,0.68,0.83,1.15), (-0.55,0.70,0.80,1.235), (-0.08,0.71,0.78,1.275), (0.10,0.72,0.78,1.262), (0.40,0.74,0.80,1.13), (0.77,0.76,0.86,0.875)]
+roof_st = [(-0.80,0.69,0.82,1.185,0.50), (-0.55,0.70,0.80,1.235,0.72), (-0.30,0.705,0.79,1.262,0.76), (-0.08,0.71,0.78,1.275,0.76), (0.08,0.72,0.78,1.265,0.66)]
+a_path = [(0.77,0.76,0.86,0.875,1.30), (0.40,0.74,0.80,1.13,0.98), (0.10,0.72,0.78,1.262,0.70)]
+b_path = [(-0.55,0.70,0.80,1.235,1.54), (-0.55,0.70,0.80,1.235,0.74)]
+c_path = [(-0.55,0.70,0.80,1.235,0.76), (-0.95,0.68,0.83,1.15,1.00), (-1.30,0.62,0.86,1.03,1.22), (-1.62,0.50,0.89,0.915,1.45)]
+e = 0.75
+mouth = [(-0.55,0.27), (0.55,0.27), (0.62,0.38), (0.40,0.43), (-0.40,0.43), (-0.62,0.38)]
+_body = hull(stations) | wells(0.414,0.412) | cut(recess(mouth,-2.26,-2.12))
+shell = _body | painted() | smooth(43)
+canopy = canopy(glass_st,e)
+roof = roof_skin(roof_st,e)
+a_pillar_r = pillar(a_path,1,e,0.022) | painted()
+a_pillar_l = pillar(a_path,-1,e,0.022) | painted()
+b_pillar_r = pillar(b_path,1,e,0.026) | trim()
+b_pillar_l = pillar(b_path,-1,e,0.026) | trim()
+c_pillar_r = pillar(c_path,1,e,0.034) | painted()
+c_pillar_l = pillar(c_path,-1,e,0.034) | painted()
+window_trim_r = belt_line(glass_st,1) | trim()
+window_trim_l = belt_line(glass_st,-1) | trim()
+# Cue: upright round lamps on raised fenders.
+def lamp_case(side) = ellipsoid(0.118,0.165,0.052,segs=seg,rings=16) | rot(24,0,0) | move(side*0.60,-1.94,0.727) | trim()
+def lamp_glow(side) = ellipsoid(0.080,0.112,0.030,segs=seg,rings=12) | rot(24,0,0) | move(side*0.60,-1.955,0.762) | lit((0.75,0.88,1.0),1.4)
+headlamp_case_r = lamp_case(1)
+headlamp_case_l = lamp_case(-1)
+headlamp_r = lamp_glow(1)
+headlamp_l = lamp_glow(-1)
+intake_back = slot(mouth,-2.135,-2.12)
+intake_bar = cross_bar(0.56,-2.19,0.35)
+splitter = box(1.50,0.26,0.035) | bevel(all,0.012,segs=1) | move(0,-2.10,0.19) | trim()
+# Cue: full-width light bar and fixed wing on swan-neck supports.
+tail_bar_back = box(1.50,0.03,0.085) | move(0,2.365,0.635) | trim()
+tail_bar = box(1.42,0.024,0.040) | move(0,2.385,0.638) | red_lit()
+diffuser = box(1.30,0.20,0.10) | bevel(all,0.02,segs=1) | move(0,2.27,0.30) | trim()
+exhaust_r = pipe_end(0.14,2.36,0.34)
+exhaust_l = pipe_end(-0.14,2.36,0.34)
+wing = box(1.58,0.30,0.034) | bevel(all,0.014,segs=2) | rot(6,0,0) | move(0,2.10,1.235) | trim()
+def wing_plate(side) = box(0.024,0.32,0.13) | bevel(all,0.008,segs=1) | move(side*0.80,2.10,1.205) | painted()
+def swan_neck(side) = tube([(side*0.36,1.66,0.86),(side*0.36,1.82,1.10),(side*0.36,1.94,1.28),(side*0.36,2.08,1.255)],r=0.022) | trim()
+wing_end_r = wing_plate(1)
+wing_end_l = wing_plate(-1)
+wing_stay_r = swan_neck(1)
+wing_stay_l = swan_neck(-1)
+door_pts = [(0.905,-0.62,0.69), (0.888,-0.56,0.30), (0.884,-0.30,0.21), (0.884,0.34,0.21), (0.896,0.48,0.46), (0.905,0.52,0.72)]
+door_shut_r = cut_line(door_pts,1)
+door_shut_l = cut_line(door_pts,-1)
+sill_r = box(0.06,1.42,0.11) | bevel(all,0.02,segs=1) | move(0.885,0,0.165) | trim()
+sill_l = box(0.06,1.42,0.11) | bevel(all,0.02,segs=1) | move(-0.885,0,0.165) | trim()
+liner_fr = liner(1,-axle,0.410)
+liner_fl = liner(-1,-axle,0.410)
+liner_rr = liner(1,axle,0.410)
+liner_rl = liner(-1,axle,0.410)

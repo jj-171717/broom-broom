@@ -1,0 +1,70 @@
+# Hansa Touring: original upright 1970s-style touring coupe.
+paint = (0.52,0.035,0.018)
+rim_color = (0.62,0.62,0.60)
+caliper_color = (0.10,0.10,0.11)
+wheel_r = 0.314
+rim_r = 0.205
+wheel_z = 0.314
+track = 0.735
+axle = 1.31
+spokes = 10
+spoke_w = 0.013
+seat_y = 0.10
+seat_z = 0.60
+dash_y = -0.42
+mirror_at = (0.83,-0.45,1.00)
+stations = [(-2.50,0.76,0.34,0.62,0.86,0.86), (-2.42,0.83,0.25,0.66,0.89,0.89), (-1.90,0.860,0.17,0.70,0.915,0.905), (-1.31,0.865,0.15,0.71,0.925,0.92), (0.00,0.855,0.15,0.70,0.91,0.905), (0.55,0.860,0.15,0.70,0.925,0.92), (1.31,0.865,0.15,0.69,0.875,0.87), (1.75,0.850,0.16,0.66,0.83,0.825), (2.08,0.810,0.22,0.60,0.79,0.785), (2.13,0.770,0.30,0.58,0.76,0.76)]
+glass_st = [(-1.40,0.66,0.91,0.945), (-1.15,0.68,0.90,1.15), (-0.85,0.69,0.89,1.33), (-0.30,0.70,0.885,1.37), (0.05,0.70,0.885,1.348), (0.30,0.72,0.89,1.15), (0.57,0.74,0.91,0.935)]
+roof_st = [(-0.95,0.69,0.89,1.285,0.70), (-0.85,0.69,0.89,1.33,0.92), (-0.30,0.70,0.885,1.37,0.94), (0.05,0.70,0.885,1.348,0.90)]
+a_path = [(0.57,0.74,0.91,0.935,1.35), (0.30,0.72,0.89,1.15,1.12), (0.05,0.70,0.885,1.348,0.92)]
+c_path = [(-0.85,0.69,0.89,1.33,0.94), (-1.15,0.68,0.90,1.15,1.18), (-1.38,0.665,0.91,0.97,1.40)]
+e = 0.50
+mouth = [(-0.60,0.34), (0.60,0.34), (0.56,0.45), (-0.56,0.45)]
+_body = hull(stations) | wells(0.384,0.384) | cut(recess(mouth,-2.18,-2.08))
+shell = _body | painted() | smooth(38)
+canopy = canopy(glass_st,e)
+roof = roof_skin(roof_st,e)
+a_pillar_r = pillar(a_path,1,e,0.017) | painted()
+a_pillar_l = pillar(a_path,-1,e,0.017) | painted()
+c_pillar_r = pillar(c_path,1,e,0.040) | painted()
+c_pillar_l = pillar(c_path,-1,e,0.040) | painted()
+window_trim_r = belt_line(glass_st,1) | chrome()
+window_trim_l = belt_line(glass_st,-1) | chrome()
+# Cue: one bright trim line from nose to tail.
+trim_line_r = flank(stations,1,0.016,0.013) | chrome()
+trim_line_l = flank(stations,-1,0.016,0.013) | chrome()
+# Cue: four round lamps in a full-width dark panel under a forward-leaning brow.
+lamp_panel = panel([(-0.73,0.50), (0.73,0.50), (0.74,0.70), (-0.74,0.70)],-2.155,-2.12)
+brow = box(1.52,0.11,0.06) | bevel(all,0.02,segs=1) | move(0,-2.15,0.735) | painted()
+def quad(x) = round_lens(x,-2.165,0.60,0.082)
+def ring(x) = round_bezel(x,-2.162,0.60,0.082)
+lamp_a = quad(-0.59)
+lamp_b = quad(-0.37)
+lamp_c = quad(0.37)
+lamp_d = quad(0.59)
+ring_a = ring(-0.59)
+ring_b = ring(-0.37)
+ring_c = ring(0.37)
+ring_d = ring(0.59)
+intake_back = slot(mouth,-2.095,-2.08)
+intake_bar = cross_bar(0.56,-2.13,0.395)
+bumper_f = tube([(-0.83,-1.96,0.42),(-0.74,-2.17,0.42),(0.74,-2.17,0.42),(0.83,-1.96,0.42)],r=0.034) | chrome()
+bumper_r = tube([(-0.84,2.30,0.48),(-0.76,2.54,0.48),(0.76,2.54,0.48),(0.84,2.30,0.48)],r=0.034) | chrome()
+def tail_lamp(side) = box(0.40,0.04,0.15) | bevel(all,0.012,segs=1) | move(side*0.50,2.50,0.69) | red_lit()
+def tail_case(side) = box(0.44,0.05,0.19) | move(side*0.50,2.485,0.69) | chrome()
+tail_r = tail_lamp(1)
+tail_left = tail_lamp(-1)
+tail_case_r = tail_case(1)
+tail_case_l = tail_case(-1)
+boot_lip = box(1.44,0.10,0.055) | bevel(all,0.022,segs=2) | move(0,2.43,0.905) | rubber()
+arch_fr = arch_lip(1,0.862,-axle,0.390)
+arch_fl = arch_lip(-1,0.862,-axle,0.390)
+arch_rr = arch_lip(1,0.862,axle,0.390)
+arch_rl = arch_lip(-1,0.862,axle,0.390)
+door_pts = [(0.866,-0.56,0.69), (0.862,-0.52,0.30), (0.855,-0.30,0.24), (0.855,0.46,0.24), (0.866,0.62,0.50), (0.868,0.64,0.72)]
+door_shut_r = cut_line(door_pts,1)
+door_shut_l = cut_line(door_pts,-1)
+liner_fr = liner(1,-axle,0.382)
+liner_fl = liner(-1,-axle,0.382)
+liner_rr = liner(1,axle,0.382)
+liner_rl = liner(-1,axle,0.382)

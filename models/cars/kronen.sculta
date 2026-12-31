@@ -1,0 +1,74 @@
+# Kronen CS: original modern three-box coupe with one wide hexagonal intake.
+paint = (0.015,0.13,0.46)
+rim_color = (0.50,0.36,0.17)
+caliper_color = (0.05,0.05,0.06)
+wheel_r = 0.340
+rim_r = 0.254
+wheel_z = 0.340
+track = 0.800
+axle = 1.43
+spokes = 7
+spoke_w = 0.024
+seat_y = 0.20
+seat_z = 0.62
+dash_y = -0.48
+mirror_at = (0.86,-0.50,1.08)
+stations = [(-2.49,0.82,0.36,0.74,1.04,1.04), (-2.40,0.88,0.24,0.76,1.09,1.08), (-2.12,0.92,0.17,0.76,1.03,1.01), (-1.65,0.945,0.12,0.76,1.06,1.03), (-1.43,0.945,0.12,0.76,1.04,1.01), (-1.00,0.920,0.12,0.72,0.98,0.97), (0.00,0.885,0.12,0.70,0.95,0.94), (0.62,0.900,0.12,0.72,1.01,1.00), (1.43,0.935,0.12,0.72,0.96,0.94), (1.90,0.920,0.13,0.68,0.90,0.88), (2.20,0.860,0.17,0.60,0.82,0.80), (2.30,0.780,0.22,0.52,0.74,0.72)]
+glass_st = [(-1.68,0.60,1.015,1.055), (-1.40,0.66,0.975,1.20), (-0.95,0.70,0.945,1.355), (-0.35,0.72,0.925,1.385), (-0.12,0.73,0.93,1.372), (0.20,0.75,0.955,1.24), (0.64,0.77,0.995,1.02)]
+roof_st = [(-1.10,0.69,0.955,1.315,0.66), (-0.95,0.70,0.945,1.355,0.76), (-0.65,0.71,0.935,1.378,0.78), (-0.35,0.72,0.925,1.385,0.78), (-0.12,0.73,0.93,1.372,0.72)]
+a_path = [(0.64,0.77,0.995,1.02,1.30), (0.20,0.75,0.955,1.24,0.98), (-0.12,0.73,0.93,1.372,0.74)]
+b_path = [(-0.55,0.72,0.93,1.383,1.54), (-0.55,0.72,0.93,1.383,0.78)]
+c_path = [(-0.95,0.70,0.945,1.355,0.80), (-1.40,0.66,0.975,1.20,1.10), (-1.66,0.61,1.01,1.07,1.40)]
+e = 0.60
+mouth = [(-0.74,0.40), (-0.50,0.24), (0.50,0.24), (0.74,0.40), (0.52,0.56), (-0.52,0.56)]
+_body = hull(stations) | wells(0.396,0.396) | cut(recess(mouth,-2.36,-2.20))
+shell = _body | painted() | smooth(40)
+canopy = canopy(glass_st,e)
+roof = roof_skin(roof_st,e)
+a_pillar_r = pillar(a_path,1,e,0.024) | painted()
+a_pillar_l = pillar(a_path,-1,e,0.024) | painted()
+b_pillar_r = pillar(b_path,1,e,0.022) | trim()
+b_pillar_l = pillar(b_path,-1,e,0.022) | trim()
+c_pillar_r = pillar(c_path,1,e,0.040) | painted()
+c_pillar_l = pillar(c_path,-1,e,0.040) | painted()
+window_trim_r = belt_line(glass_st,1) | trim()
+window_trim_l = belt_line(glass_st,-1) | trim()
+# Cue: thick painted rear quarter with a forward kink at its foot.
+def quarter(side) = extrude2d([(1.02,0.99), (1.66,1.03), (1.34,1.23), (1.20,1.27), (1.27,1.12)],-0.012,0.012,plane="yz") | painted() | move(side*0.715,0,0)
+quarter_r = quarter(1)
+quarter_l = quarter(-1)
+intake_back = slot(mouth,-2.215,-2.20)
+slat_low = cross_bar(0.55,-2.29,0.31)
+slat_mid = cross_bar(0.68,-2.29,0.40)
+slat_top = cross_bar(0.56,-2.29,0.49)
+# Cue: slim L lamps.
+def l_lamp(side) = tube([(side*0.40,-2.315,0.665),(side*0.66,-2.300,0.668),(side*0.77,-2.245,0.690),(side*0.80,-2.205,0.775)],r=0.019) | lit((0.75,0.88,1.0),1.8)
+def l_case(side) = box(0.42,0.08,0.085) | bevel(all,0.02,segs=1) | rot(0,0,side*9) | move(side*0.58,-2.268,0.672) | trim()
+headlamp_case_r = l_case(1)
+headlamp_case_l = l_case(-1)
+headlamp_r = l_lamp(1)
+headlamp_l = l_lamp(-1)
+splitter = box(1.60,0.24,0.032) | bevel(all,0.012,segs=1) | move(0,-2.20,0.185) | trim()
+def blade(side) = box(0.085,2.00,0.15) | bevel(all,0.025,segs=1) | move(side*0.885,0,0.185) | trim()
+sill_r = blade(1)
+sill_l = blade(-1)
+arch_fr = arch_lip(1,0.925,-axle,0.405)
+arch_fl = arch_lip(-1,0.925,-axle,0.405)
+arch_rr = arch_lip(1,0.938,axle,0.405)
+arch_rl = arch_lip(-1,0.938,axle,0.405)
+def tail_l(side) = tube([(side*0.30,2.505,0.86),(side*0.70,2.492,0.862),(side*0.80,2.45,0.89),(side*0.835,2.39,0.94)],r=0.022) | red_lit()
+tail_r = tail_l(1)
+tail_left = tail_l(-1)
+ducktail = box(1.56,0.11,0.028) | bevel(all,0.01,segs=1) | rot(14,0,0) | move(0,2.43,1.098) | trim()
+diffuser = box(1.44,0.20,0.17) | bevel(all,0.025,segs=1) | move(0,2.38,0.33) | trim()
+exhaust_rr = pipe_end(0.55,2.47,0.31)
+exhaust_r = pipe_end(0.42,2.47,0.31)
+exhaust_l = pipe_end(-0.42,2.47,0.31)
+exhaust_ll = pipe_end(-0.55,2.47,0.31)
+door_pts = [(0.905,-0.80,0.76), (0.885,-0.72,0.34), (0.878,-0.45,0.27), (0.883,0.40,0.27), (0.905,0.58,0.52), (0.915,0.62,0.78)]
+door_shut_r = cut_line(door_pts,1)
+door_shut_l = cut_line(door_pts,-1)
+liner_fr = liner(1,-axle,0.394)
+liner_fl = liner(-1,-axle,0.394)
+liner_rr = liner(1,axle,0.394)
+liner_rl = liner(-1,axle,0.394)

@@ -1,0 +1,124 @@
+# Alpine: original widebody take on a 1950s long-hood coupe, built for snow.
+paint = (0.014,0.105,0.062)
+rim_color = (0.72,0.50,0.17)
+caliper_color = (0.50,0.04,0.03)
+seat_color = (0.36,0.17,0.06)
+wheel_r = 0.345
+rim_r = 0.245
+wheel_z = 0.345
+track = 0.835
+axle = 1.20
+spokes = 14
+spoke_w = 0.0055
+lace = 1
+seat_y = 0.45
+seat_z = 0.55
+dash_y = -0.05
+mirror_at = (0.66,-0.72,0.985)
+mirror_drop = 0.16
+stations = [(-2.42,0.52,0.40,0.52,0.62,0.62), (-2.30,0.66,0.28,0.56,0.70,0.70), (-1.95,0.80,0.18,0.62,0.83,0.80), (-1.55,0.84,0.13,0.66,0.93,0.86), (-1.20,0.845,0.12,0.68,0.96,0.88), (-0.70,0.82,0.12,0.64,0.88,0.86), (-0.20,0.81,0.12,0.62,0.85,0.845), (0.35,0.815,0.12,0.63,0.87,0.86), (0.80,0.83,0.12,0.66,0.91,0.83), (1.20,0.845,0.12,0.68,0.93,0.80), (1.60,0.83,0.14,0.64,0.88,0.75), (1.85,0.79,0.18,0.57,0.82,0.69), (2.00,0.72,0.24,0.50,0.72,0.64)]
+glass_st = [(-1.15,0.50,0.90,0.93), (-0.95,0.57,0.88,1.12), (-0.70,0.61,0.855,1.23), (-0.42,0.63,0.845,1.265), (-0.15,0.65,0.845,1.22), (0.18,0.69,0.865,0.89)]
+roof_st = [(-1.15,0.50,0.90,0.93,1.30), (-0.95,0.57,0.88,1.12,1.22), (-0.70,0.61,0.855,1.23,0.98), (-0.42,0.63,0.845,1.265,0.88), (-0.24,0.645,0.845,1.245,0.78)]
+a_path = [(0.18,0.69,0.865,0.89,1.35), (0.02,0.67,0.855,1.08,1.05), (-0.15,0.65,0.845,1.22,0.80)]
+e = 0.80
+mouth = fillet2d([(-0.46,0.34,0.06),(-0.30,0.28,0.05),(0.30,0.28,0.05),(0.46,0.34,0.06),(0.48,0.50,0.07),(0.30,0.55,0.05),(-0.30,0.55,0.05),(-0.48,0.50,0.07)],segs=5)
+_body = hull(stations) | wells(0.418,0.418) | cut(recess(mouth,-2.04,-1.90))
+shell = _body | painted() | smooth(50)
+canopy = canopy(glass_st,e)
+hardtop = roof_skin(roof_st,e)
+windscreen_frame_r = pillar(a_path,1,e,0.014) | chrome()
+windscreen_frame_l = pillar(a_path,-1,e,0.014) | chrome()
+header = tube([(0.645*sin(t),0.15,crown(t,0.845,1.22,e)+0.006) for t in [-0.80,-0.55,-0.28,0,0.28,0.55,0.80]],r=0.013) | chrome()
+window_trim_r = belt_line(glass_st,1) | chrome()
+window_trim_l = belt_line(glass_st,-1) | chrome()
+# Bolt-on wide arches sit proud of the body and cover the wide tyres.
+def flare(side,y) = tube([(0,y+(wheel_r+0.14)*cos(pi*i/18),wheel_z+(wheel_r+0.14)*sin(pi*i/18)) for i in range(0,19)],r=0.072) | scale(1.3,1,1) | move(side*0.885,0,0) | painted()
+flare_fr = flare(1,-axle)
+flare_fl = flare(-1,-axle)
+flare_rr = flare(1,axle)
+flare_rl = flare(-1,axle)
+def bulge(side) = ellipsoid(0.075,0.66,0.045,segs=seg,rings=seg//2) | move(side*0.21,-1.12,0.772) | painted()
+bulge_r = bulge(1)
+bulge_l = bulge(-1)
+# Large round lamps in painted pods, with two small auxiliary lamps below each.
+def pod(side) = cyl(0.135,0.42,segs=seg,axis="y") | move(side*0.575,-1.81,0.665) | painted()
+pod_r = pod(1)
+pod_l = pod(-1)
+def lamp(x,y,z,r) = round_lens(x,y,z,r)
+def ring(x,y,z,r) = round_bezel(x,y,z,r)
+lamp_r = lamp(0.575,-2.022,0.665,0.118)
+lamp_l = lamp(-0.575,-2.022,0.665,0.118)
+ring_r = ring(0.575,-2.026,0.665,0.122)
+ring_l = ring(-0.575,-2.026,0.665,0.122)
+aux_r = lamp(0.585,-2.012,0.415,0.062)
+aux_l = lamp(-0.585,-2.012,0.415,0.062)
+aux_ring_r = ring(0.585,-2.014,0.415,0.064)
+aux_ring_l = ring(-0.585,-2.014,0.415,0.064)
+# Wide honeycomb-style mouth with a chrome surround and one centre bar.
+intake_back = slot(mouth,-1.915,-1.90)
+mesh_v = union([box(0.008,0.010,0.25,at=(0.075*i,-1.955,0.415)) for i in range(-5,6)]) | trim()
+mesh_h = union([box(0.90,0.008,0.008,at=(0,-1.968,0.33+0.042*i)) for i in range(0,5)]) | trim()
+surround = tube([(-0.45,-2.008,0.34),(-0.30,-2.008,0.285),(0.30,-2.008,0.285),(0.45,-2.008,0.34),(0.47,-2.008,0.50),(0.30,-2.008,0.545),(-0.30,-2.008,0.545),(-0.47,-2.008,0.50),(-0.45,-2.008,0.34)],r=0.014) | chrome()
+centre_bar = box(0.96,0.022,0.028) | bevel(all,0.009,segs=2) | move(0,-2.012,0.425) | chrome()
+splitter = extrude2d([(-0.80,-1.82),(-0.66,-2.10),(0.66,-2.10),(0.80,-1.82)],0.165,0.20) | trim()
+# Side outlet with two polished pipes behind each front wheel.
+def vent_box(side) = box(0.05,0.34,0.20) | move(side*0.805,-0.57,0.50) | mat("Vent cavity",color=(0.012,0.014,0.018),roughness=0.8)
+def pipe_side(side,z) = tube([(side*0.80,-0.72,z),(side*0.855,-0.62,z),(side*0.862,-0.44,z)],r=0.036) | chrome()
+vent_r = vent_box(1)
+vent_l = vent_box(-1)
+pipe_r1 = pipe_side(1,0.545)
+pipe_r2 = pipe_side(1,0.455)
+pipe_l1 = pipe_side(-1,0.545)
+pipe_l2 = pipe_side(-1,0.455)
+def sill_strip(side) = tube([(side*0.842,-0.74,0.275),(side*0.842,0.74,0.275)],r=0.018) | chrome()
+strip_r = sill_strip(1)
+strip_l = sill_strip(-1)
+door_pts = [(0.822,-0.30,0.70), (0.838,-0.22,0.36), (0.842,0.10,0.33), (0.842,0.55,0.35), (0.838,0.68,0.55), (0.815,0.70,0.82)]
+door_shut_r = cut_line(door_pts,1)
+door_shut_l = cut_line(door_pts,-1)
+handle_r = box(0.022,0.12,0.022) | move(0.848,0.45,0.70) | chrome()
+handle_l = box(0.022,0.12,0.022) | move(-0.848,0.45,0.70) | chrome()
+# Tail: split amber and red lamps, leather straps with buckles, plain plate.
+def tail_part(x,w) = box(w,0.05,0.062) | bevel(all,0.012,segs=1) | move(x,2.415,0.575)
+tail_red_r = tail_part(0.405,0.15) | red_lit()
+tail_red_l = tail_part(-0.405,0.15) | red_lit()
+tail_amber_r = tail_part(0.29,0.075) | lit((1.0,0.38,0.04),1.1)
+tail_amber_l = tail_part(-0.29,0.075) | lit((1.0,0.38,0.04),1.1)
+def strap(x) = tube([(x,2.425,0.43),(x,2.445,0.55),(x,2.385,0.665),(x,2.20,0.755),(x,2.02,0.805)],r=0.022) | mat("Saddle leather",color=(0.16,0.065,0.025),roughness=0.55)
+def buckle(x) = box(0.075,0.028,0.052) | move(x,2.462,0.56) | chrome()
+strap_r = strap(0.20)
+strap_l = strap(-0.20)
+buckle_r = buckle(0.20)
+buckle_l = buckle(-0.20)
+plate = box(0.34,0.014,0.095) | move(0,2.432,0.445) | mat("Plate white",color=(0.78,0.79,0.76),roughness=0.4)
+plate_text = text3d("ALPINE",height=0.048,depth=0.004) | rot(90,0,180) | move(0,2.44,0.445) | trim()
+bumper_r = tube([(-0.56,2.30,0.37),(-0.40,2.45,0.37),(0.40,2.45,0.37),(0.56,2.30,0.37)],r=0.024) | chrome()
+# Four skis on a tail carrier, angled up and forward over the hardtop.
+def ski_side() = [(-0.66,-0.011), (0.85,-0.011), (0.85,0.011), (-0.66,0.011), (-0.76,0.040), (-0.85,0.092), (-0.87,0.082), (-0.77,0.020)]
+def lean(m,x) = m | rot(-23,0,0) | move(x,1.38,1.185)
+def ski(x) = extrude2d(ski_side(),-0.042,0.042,plane="yz") | mat("Ski red",color=(0.55,0.018,0.022),roughness=0.25) | lean(x)
+def ski_tip(x) = box(0.086,0.20,0.008) | move(0,-0.54,0.014) | mat("Ski black",color=(0.012,0.012,0.016),roughness=0.3) | lean(x)
+def binding(x) = box(0.058,0.17,0.055) | bevel(all,0.015,segs=1) | move(0,0.16,0.038) | mat("Ski black",color=(0.012,0.012,0.016),roughness=0.3) | lean(x)
+ski_a = ski(-0.255)
+ski_b = ski(-0.085)
+ski_c = ski(0.085)
+ski_d = ski(0.255)
+tip_a = ski_tip(-0.255)
+tip_b = ski_tip(-0.085)
+tip_c = ski_tip(0.085)
+tip_d = ski_tip(0.255)
+binding_a = binding(-0.255)
+binding_b = binding(-0.085)
+binding_c = binding(0.085)
+binding_d = binding(0.255)
+rail_rear = box(0.68,0.045,0.035) | move(0,0.50,-0.033) | trim() | lean(0)
+rail_front = box(0.68,0.045,0.035) | move(0,-0.42,-0.033) | trim() | lean(0)
+def post(x,y,z0,z1) = tube([(x,y,z0),(x,y,z1)],r=0.018) | trim()
+post_rr = post(0.31,1.84,0.80,0.95)
+post_rl = post(-0.31,1.84,0.80,0.95)
+post_fr = post(0.31,0.99,1.02,1.31)
+post_fl = post(-0.31,0.99,1.02,1.31)
+liner_fr = liner(1,-axle,0.416)
+liner_fl = liner(-1,-axle,0.416)
+liner_rr = liner(1,axle,0.416)
+liner_rl = liner(-1,axle,0.416)

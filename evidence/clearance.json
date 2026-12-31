@@ -1,0 +1,54 @@
+{
+ "vesper": {
+  "samples": 48,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "shell",
+   "state": "CLEAR",
+   "gap_m": 0.0173
+  },
+  "failures": []
+ },
+ "kronen": {
+  "samples": 72,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "shell",
+   "state": "CLEAR",
+   "gap_m": 0.0112
+  },
+  "failures": []
+ },
+ "hansa": {
+  "samples": 72,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -16,
+   "obstacle": "arch_fr",
+   "state": "CLEAR",
+   "gap_m": 0.0232
+  },
+  "failures": []
+ },
+ "alpine": {
+  "samples": 72,
+  "failed": 0,
+  "tightest": {
+   "corner": "fr",
+   "travel": 0.045,
+   "steer_deg": -32,
+   "obstacle": "flare_fr",
+   "state": "CLEAR",
+   "gap_m": 0.0204
+  },
+  "failures": []
+ }
+}

@@ -1,0 +1,11 @@
+# Snow-laden spruce, about 6.5 m tall. Blender instances and scales it.
+units("m")
+def needles(m) = m | mat("Spruce needles",color=(0.018,0.055,0.030),roughness=0.95)
+def snow(m) = m | mat("Branch snow",color=(0.82,0.86,0.92),roughness=0.75)
+def radius(i) = 1.55-0.135*i
+def base(i) = 0.55+0.66*i
+def tier(i) = cone(radius(i),0.04,0.95,segs=11) | move(0,0,base(i)) | rot(0,0,i*17)
+def cap(i) = cone(radius(i)*0.86,0.02,0.66,segs=11) | move(0,0,base(i)+0.40) | rot(0,0,i*17+16)
+trunk = cyl(0.17,1.2,segs=10) | move(0,0,0.55) | mat("Trunk",color=(0.05,0.028,0.016),roughness=0.9)
+foliage = union([tier(i) for i in range(0,10)]) | needles()
+snow_load = union([cap(i) for i in range(0,10)]) | snow()

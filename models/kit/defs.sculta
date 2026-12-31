@@ -1,0 +1,41 @@
+# Shared materials and builders. p is metres forward of the axle midpoint; -Y is forward.
+graphite = (0.11, 0.125, 0.145)
+def painted(m) = m | mat("Body paint", color=paint, metallic=0.56, roughness=0.26)
+def trim(m) = m | mat("Satin graphite", color=graphite, metallic=0.22, roughness=0.43)
+def chrome(m) = m | mat("Bright metal", color=(0.72,0.74,0.76), metallic=0.9, roughness=0.18)
+def rubber(m) = m | mat("Rough black rubber", color=(0.045,0.048,0.053), roughness=0.87)
+def glass(m) = m | mat("Smoke glazing", color=(0.16,0.21,0.26), metallic=0.1, roughness=0.08, alpha=0.62)
+
+# Body cross-section: b floor, s shoulder, h fender crest, c centre deck.
+def side_points(w,b,s,h) = [(0.855*w,b+0.026), (0.928*w,b+0.082), (0.948*w,b+0.153), (0.963*w,s-0.108), (0.991*w,s-0.052), (w,s-0.016), (0.989*w,s+0.020), (0.952*w,s+0.054), (0.870*w,h-0.033), (0.700*w,h)]
+def body_profile(w,b,s,h,c) = [(-0.67*w,b), (0.67*w,b)] + side_points(w,b,s,h) + [(0.46*w,(h+2*c)/3), (0,c), (-0.46*w,(h+2*c)/3)] + [(-0.700*w,h), (-0.870*w,h-0.033), (-0.952*w,s+0.054), (-0.989*w,s+0.020), (-w,s-0.016), (-0.991*w,s-0.052), (-0.963*w,s-0.108), (-0.948*w,b+0.153), (-0.928*w,b+0.082), (-0.855*w,b+0.026)]
+def hull(st) = loft([(p,body_profile(w,b,s,h,c)) for (p,w,b,s,h,c) in st], align=false, interp="pchip", steps=steps)
+  | rot(90,0,0)
+def wheel_well(y,r,x) = cyl(r,0.74,segs=seg,axis="x") | move(x,y,wheel_z+0.004)
+def wells(m,rf,rr) = m | cut(wheel_well(-axle,rf,0.80)) | cut(wheel_well(-axle,rf,-0.80)) | cut(wheel_well(axle,rr,0.82)) | cut(wheel_well(axle,rr,-0.82))
+
+# Glasshouse: one crown formula drives glass, roof and pillars so they always meet.
+def crown(t,b,h,e) = b+(h-b)*pow(max(0,cos(t)),e)
+def bow(w,b,h,e) = [(w*sin(pi*i/24),crown(pi*i/24,b,h,e)) for i in range(12,-13,-1)]
+def canopy(st,e) = sheet([[(x,-p,z) for (x,z) in bow(w,b,h,e)] for (p,w,b,h) in st], t=0.005)
+  | glass() | smooth(62)
+def roof_skin(st,e) = sheet([[(w*sin(a*i/6),-p,crown(a*i/6,b,h,e)+0.006) for i in range(-6,7)] for (p,w,b,h,a) in st], t=0.009)
+  | painted() | smooth(65)
+def pillar(path,side,e,r) = tube([(side*w*sin(t),-p,crown(t,b,h,e)+0.006) for (p,w,b,h,t) in path], r=r)
+def belt_line(st,side) = tube([(side*w,-p,b+0.004) for (p,w,b,h) in st], r=0.016)
+
+def recess(shape,d0,d1) = extrude2d(shape,d0,d1,plane="xz")
+def panel(shape,d0,d1) = recess(shape,d0,d1) | trim()
+
+# Lamps, intakes and small hardware shared by all cars.
+def lit(m,c,power) = m | mat("Lamp "+power,color=c,roughness=0.18,emissive=c,emissive_strength=power)
+def red_lit(m) = m | mat("Red tail lamp",color=(0.75,0.02,0.03),roughness=0.2,emissive=(0.9,0.02,0.03),emissive_strength=1.5)
+def round_lens(x,y,z,r) = ellipsoid(r*0.86,0.032,r*0.86,segs=seg,rings=seg//2) | lit((0.75,0.88,1.0),1.6) | move(x,y,z)
+def round_bezel(x,y,z,r) = torus(r,0.013,segs=seg,rings=8) | rot(90,0,0) | chrome() | move(x,y,z)
+def slot(shape,d0,d1) = recess(shape,d0,d1) | mat("Intake cavity",color=(0.018,0.022,0.030),roughness=0.8)
+def cross_bar(half,y,z) = box(2*half,0.022,0.012) | move(0,y,z) | trim()
+def arch_lip(side,x,y,r) = tube([(side*x,y+r*cos(pi*i/16),wheel_z+r*sin(pi*i/16)) for i in range(0,17)],r=0.022) | trim()
+def flank(st,side,drop,r) = tube([(side*(w+0.003),-p,s-drop) for (p,w,b,s,h,c) in st],r=r)
+def cut_line(points,side) = tube([(side*x,y,z) for (x,y,z) in points],r=0.005) | trim()
+def liner(side,y,r) = cyl(r,0.008,segs=seg,axis="x") | move(side*0.435,y,wheel_z+0.004) | intersect(box(0.1,1.2,0.8,at=(side*0.435,y,0.53))) | mat("Arch liner",color=(0.02,0.022,0.026),roughness=0.95)
+def pipe_end(x,y,z) = cyl(0.045,0.09,segs=24,axis="y") | move(x,y,z) | chrome()

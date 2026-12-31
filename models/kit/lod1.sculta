@@ -1,0 +1,10 @@
+# Race tier. Fewer segments; kit/lod1_cull.sculta then removes small parts.
+units("m")
+smooth(44)
+seg = 20
+steps = 1
+twin = 0
+lace = 0
+studs = 12
+seat_color = (0.11,0.125,0.145)
+mirror_drop = 0.055
