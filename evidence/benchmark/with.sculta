@@ -1,0 +1,119 @@
+# Original two-seat sports coupe. Metres, Z up, nose at -Y. Left side is +X.
+units("m")
+smooth(40)
+paint = (0.02,0.16,0.50)
+def painted(m) = m | mat("Cobalt metallic", color=paint, metallic=0.6, roughness=0.24)
+def black(m) = m | mat("Satin black", color=(0.018,0.02,0.024), metallic=0.2, roughness=0.45)
+def dark(m) = m | mat("Cavity", color=(0.006,0.007,0.009), roughness=0.9)
+def glass(m) = m | mat("Smoke glass", color=(0.035,0.055,0.075), metallic=0.5, roughness=0.07)
+def chrome(m) = m | mat("Machined alloy", color=(0.62,0.64,0.67), metallic=0.85, roughness=0.26)
+
+# Body stations: y, half width, floor, shoulder, fender crest, centre deck.
+def half(w,b,s,f,c) = [(0.70*w,b), (0.90*w,b+0.035), (0.955*w,b+0.13), (0.945*w,s-0.17), (0.975*w,s-0.07), (w,s), (0.975*w,s+0.045), (0.90*w,f-0.012), (0.77*w,f), (0.60*w,(f+c)/2), (0.34*w,c-0.004)]
+def ring(w,b,s,f,c) = half(w,b,s,f,c) + [(0,c)] + [(-x,z) for (x,z) in [half(w,b,s,f,c)[10-i] for i in range(11)]]
+stations = [(-2.20,0.66,0.20,0.37,0.45,0.43), (-2.14,0.80,0.15,0.44,0.54,0.50), (-1.95,0.89,0.13,0.54,0.66,0.57), (-1.65,0.945,0.13,0.63,0.775,0.69), (-1.30,0.965,0.13,0.66,0.805,0.755), (-0.95,0.935,0.13,0.63,0.785,0.775), (-0.55,0.885,0.13,0.60,0.77,0.79), (0.00,0.865,0.13,0.60,0.78,0.80), (0.50,0.895,0.13,0.64,0.80,0.81), (0.95,0.965,0.13,0.70,0.86,0.83), (1.30,0.99,0.14,0.73,0.885,0.84), (1.65,0.97,0.16,0.72,0.86,0.845), (1.95,0.915,0.22,0.68,0.83,0.83), (2.12,0.86,0.27,0.65,0.80,0.81), (2.18,0.80,0.32,0.62,0.76,0.775)]
+_body = loft([(y,ring(w,b,s,f,c)) for (y,w,b,s,f,c) in stations], align=false, interp="pchip", steps=3) | rot(90,0,0) | scale(1,-1,1)
+
+def slab(pts,z0,z1) = extrude2d(pts,z0,z1)
+def side_prism(pts) = extrude2d(pts,-1.3,1.3,plane="yz")
+def nose(pts,y0,y1) = extrude2d(pts,y0,y1,plane="xz")
+def mir(pts) = [(-x,y) for (x,y) in [pts[len(pts)-1-i] for i in range(len(pts))]]
+
+# Wheel wells sized for 32 degrees of lock; inner wall at x = 0.46.
+_well = cyl(0.395,0.62,segs=40,axis="x") | dark()
+_intake = [(-0.50,0.20),(0.50,0.20),(0.62,0.36),(0.45,0.405),(-0.45,0.405),(-0.62,0.36)]
+_duct = [(0.66,0.21),(0.80,0.24),(0.78,0.40),(0.70,0.37)]
+_scoop = [(0.42,0.34),(0.82,0.30),(0.93,0.60),(0.70,0.56)]
+_rearvent = [(-0.62,0.30),(0.62,0.30),(0.70,0.46),(-0.70,0.46)]
+shell = painted(_body)
+  | cut(_well,at=[(0.77,-1.30,0.345),(-0.77,-1.30,0.345),(0.77,1.30,0.345),(-0.77,1.30,0.345)])
+  | cut(dark(nose(_intake,-2.35,-2.07)))
+  | cut(dark(nose(_duct,-2.3,-1.99)))
+  | cut(dark(nose(mir(_duct),-2.3,-1.99)))
+  | cut(dark(side_prism(_scoop) | intersect(box(0.5,3,2,at=(1.03,0,0.5)))))
+  | cut(dark(side_prism(_scoop) | intersect(box(0.5,3,2,at=(-1.03,0,0.5)))))
+  | cut(dark(nose(_rearvent,2.08,2.35)))
+  | smooth(42)
+
+# Lamps, seams and vents are slices of a slightly larger copy of the body, so they sit flush.
+_skin = _body | scale(1.004,1.002,1.005)
+_head = [(0.47,-2.15),(0.66,-2.13),(0.81,-1.94),(0.84,-1.74),(0.72,-1.78),(0.56,-1.97)]
+_drl = [(0.50,-2.13),(0.66,-2.11),(0.795,-1.93),(0.815,-1.81),(0.77,-1.93),(0.645,-2.085)]
+def over(pts) = _skin | intersect(slab(pts,0.42,1.0))
+head_l = over(_head) | glass()
+head_r = over(mir(_head)) | glass()
+_lit = _body | scale(1.007,1.004,1.010)
+drl_l = _lit | intersect(slab(_drl,0.42,1.0)) | mat("LED white",color=(0.9,0.95,1),emissive=(0.8,0.9,1),roughness=0.2)
+drl_r = _lit | intersect(slab(mir(_drl),0.42,1.0)) | mat("LED white",color=(0.9,0.95,1),emissive=(0.8,0.9,1),roughness=0.2)
+tail_panel = _skin | intersect(box(1.66,0.3,0.15,at=(0,2.22,0.655))) | black()
+tail_light = _lit | intersect(box(1.58,0.3,0.038,at=(0,2.22,0.682))) | mat("Tail LED",color=(0.9,0.01,0.01),emissive=(1,0.02,0.01),roughness=0.2)
+def seam(y0,z0,y1,z1) = [(y0-0.005,z0),(y0+0.005,z0),(y1+0.005,z1),(y1-0.005,z1)]
+_flank = _skin | cut(box(1.55,6,3))
+door_seams = _flank | intersect(side_prism(seam(-0.72,0.24,-0.80,0.90)) | add(side_prism(seam(0.34,0.24,0.46,0.90)))) | black()
+_hood = [(-0.56,-1.80),(-0.548,-1.80),(-0.618,-0.90),(-0.63,-0.90)]
+hood_seams = _skin | intersect(slab(_hood,0.70,1.0) | add(slab(mir(_hood),0.70,1.0))) | black()
+
+# Aero: splitter, skirts, diffuser, ducktail.
+splitter = black(slab([(-0.80,-2.14),(-0.60,-2.26),(0.60,-2.26),(0.80,-2.14),(0.72,-1.90),(-0.72,-1.90)],0.12,0.165))
+skirt_l = black(box(0.09,1.62,0.075,at=(0.835,0,0.14)) | bevel(all,0.02,segs=1))
+skirt_r = black(box(0.09,1.62,0.075,at=(-0.835,0,0.14)) | bevel(all,0.02,segs=1))
+diffuser = black(box(1.30,0.34,0.09,at=(0,2.00,0.22)))
+fins = black(union([box(0.022,0.30,0.11,at=(x,2.07,0.19)) for x in [-0.42,-0.14,0.14,0.42]]))
+exhaust_l = chrome(pipe(0.072,0.056,0.16) | rot(90,0,0) | move(0.50,2.15,0.29))
+exhaust_r = chrome(pipe(0.072,0.056,0.16) | rot(90,0,0) | move(-0.50,2.15,0.29))
+ducktail = painted(loft([(x,[(1.90,0.80+d),(2.19,0.855+d),(2.215,0.875+d),(2.02,0.855+d)]) for (x,d) in [(-0.76,-0.035),(-0.5,0),(0,0.008),(0.5,0),(0.76,-0.035)]],align=false) | rot(90,0,90))
+
+# Greenhouse: y, half width at sill, sill height, roof height.
+def bow(w,b,h,n=12) = [(w*cos(pi*i/n)*(1-0.08*sin(pi*i/n)), b+(h-b)*pow(max(0,sin(pi*i/n)),0.62)) for i in range(n+1)]
+cab = [(-0.90,0.66,0.70,0.755), (-0.62,0.70,0.70,0.98), (-0.30,0.72,0.70,1.17), (0.05,0.725,0.70,1.265), (0.40,0.72,0.70,1.26), (0.80,0.70,0.72,1.16), (1.20,0.64,0.75,1.01), (1.62,0.54,0.77,0.865)]
+canopy = glass(loft([(y,bow(w,b,h)) for (y,w,b,h) in cab],align=false,interp="pchip",steps=3) | rot(90,0,0) | scale(1,-1,1)) | smooth(50)
+def cap(w,b,h,i0,i1) = [(x*1.012,z+0.016) for (x,z) in [bow(w,b,h)[i] for i in range(i0,i1+1)]]
+roof = painted(sheet([[(x,y,z) for (x,z) in cap(w,b,h,3,9)] for (y,w,b,h) in [cab[2],cab[3],cab[4],cab[5]]],t=0.012)) | smooth(60)
+def rail(i) = [(bow(w,b,h)[i][0]*1.01, y, bow(w,b,h)[i][1]+0.012) for (y,w,b,h) in cab]
+pillar_l = painted(tube(rail(3),r=0.022,segs=8))
+pillar_r = painted(tube(rail(9),r=0.022,segs=8))
+belt_l = black(tube(rail(0),r=0.016,segs=6))
+belt_r = black(tube(rail(12),r=0.016,segs=6))
+def bpost(s) = black(tube([(s*bow(0.715,0.70,1.25)[i][0], 0.50, bow(0.715,0.70,1.25)[i][1]+0.003) for i in range(4)],r=0.024,segs=8))
+bpost_l = bpost(1)
+bpost_r = bpost(-1)
+def mirror_case(s) = painted(ellipsoid(0.11,0.065,0.05,segs=20,rings=10) | move(s*0.955,-0.60,0.90))
+def stalk(s) = black(tube([(s*0.70,-0.62,0.79),(s*0.90,-0.60,0.87)],r=0.022,segs=8))
+mirror_l = mirror_case(1)
+mirror_r = mirror_case(-1)
+stalk_l = stalk(1)
+stalk_r = stalk(-1)
+
+# Wheels are built facing +X, then placed. Calipers steer with the wheel group.
+_tyre = revolve([(0.245,-0.11),(0.295,-0.13),(0.325,-0.115),(0.34,-0.08),(0.34,0.08),(0.325,0.115),(0.295,0.13),(0.245,0.112),(0.245,-0.11)],segs=40) | rot(0,90,0) | mat("Tyre rubber",color=(0.02,0.022,0.024),roughness=0.85)
+_rim = chrome(revolve([(0.215,-0.09),(0.246,-0.09),(0.246,0.112),(0.258,0.122),(0.248,0.132),(0.230,0.120),(0.215,0.08),(0.215,-0.09)],segs=40) | rot(0,90,0))
+_blade = extrude2d([(0.04,-0.030),(0.232,-0.050),(0.232,-0.026),(0.07,-0.004),(0.232,0.026),(0.232,0.050),(0.04,0.030)],0.078,0.115)
+_spokes = chrome(_blade | radial(5,axis=z) | rot(0,90,0))
+_hub = black(cyl(0.062,0.06,segs=20) | move(0,0,0.095) | rot(0,90,0))
+_disc = cyl(0.185,0.02,segs=28) | move(0,0,0.035) | rot(0,90,0) | mat("Brake steel",color=(0.25,0.26,0.28),metallic=0.8,roughness=0.45)
+_cal = box(0.04,0.075,0.14) | bevel(all,0.012,segs=1) | move(0.064,0.145,0.04) | mat("Caliper red",color=(0.6,0.02,0.01),roughness=0.35)
+def place(m,s,y) = m | rot(0,0,90-90*s) | move(0.81*s,y,0.34)
+tyre_fl = place(_tyre,1,-1.30) | group("WheelFrontLeft",pivot=(0.81,-1.30,0.34))
+rim_fl = place(_rim,1,-1.30) | group("WheelFrontLeft")
+spk_fl = place(_spokes,1,-1.30) | group("WheelFrontLeft")
+hub_fl = place(_hub,1,-1.30) | group("WheelFrontLeft")
+disc_fl = place(_disc,1,-1.30) | group("WheelFrontLeft")
+cal_fl = place(_cal,1,-1.30) | group("WheelFrontLeft")
+tyre_fr = place(_tyre,-1,-1.30) | group("WheelFrontRight",pivot=(-0.81,-1.30,0.34))
+rim_fr = place(_rim,-1,-1.30) | group("WheelFrontRight")
+spk_fr = place(_spokes,-1,-1.30) | group("WheelFrontRight")
+hub_fr = place(_hub,-1,-1.30) | group("WheelFrontRight")
+disc_fr = place(_disc,-1,-1.30) | group("WheelFrontRight")
+cal_fr = place(_cal,-1,-1.30) | group("WheelFrontRight")
+tyre_rl = place(_tyre,1,1.30) | group("WheelRearLeft",pivot=(0.81,1.30,0.34))
+rim_rl = place(_rim,1,1.30) | group("WheelRearLeft")
+spk_rl = place(_spokes,1,1.30) | group("WheelRearLeft")
+hub_rl = place(_hub,1,1.30) | group("WheelRearLeft")
+disc_rl = place(_disc,1,1.30) | group("WheelRearLeft")
+cal_rl = place(_cal,1,1.30) | group("WheelRearLeft")
+tyre_rr = place(_tyre,-1,1.30) | group("WheelRearRight",pivot=(-0.81,1.30,0.34))
+rim_rr = place(_rim,-1,1.30) | group("WheelRearRight")
+spk_rr = place(_spokes,-1,1.30) | group("WheelRearRight")
+hub_rr = place(_hub,-1,1.30) | group("WheelRearRight")
+disc_rr = place(_disc,-1,1.30) | group("WheelRearRight")
+cal_rr = place(_cal,-1,1.30) | group("WheelRearRight")

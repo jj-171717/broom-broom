@@ -73,7 +73,7 @@ def check_links(path):
 def validate():
     check_header((ROOT / "SKILL.md").read_text())
     for path in ROOT.rglob("*"):
-        if ".git" in path.parts or "raw" in path.parts:
+        if {".git", "raw", "graphify-out", "renders"} & set(path.parts):
             continue
         if path.suffix == ".md":
             check_links(path)
