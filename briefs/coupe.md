@@ -6,4 +6,11 @@ Sweep a long bonnet into a rearward cabin, then taper the roof into a short rais
 
 Use metallic vermilion paint, restrained glossy highlights, smoky glass over a visible dark interior, satin graphite trim and rough rubber. Separate lamp lenses and emissive cores. Check the moving shoulder reflection under a strip light for pinching.
 
+## Must read at phone size
+
+- [ ] Long bonnet, rearward cabin and short raised deck in side view
+- [ ] Rear haunches clearly wider than the glasshouse
+- [ ] Split headlamp pockets and two horizontal rear lamps
+- [ ] Open dark five-spoke wheels, not solid discs
+
 **Pass** when side, front three-quarter and rear chase captures show grounded tyres, clean arch gaps, distinct glazing and readable lamp shapes. At phone size the chase view must retain the tapered cabin, wide shoulders and central paint bridge. Inspect LOD swaps in motion for changes to those shapes.

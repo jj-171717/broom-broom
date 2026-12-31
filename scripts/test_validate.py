@@ -1,5 +1,5 @@
 import unittest
-from validate import check_source, check_header
+from validate import check_source, check_header, check_look
 
 
 class ValidationTests(unittest.TestCase):
@@ -35,6 +35,17 @@ class ValidationTests(unittest.TestCase):
     def test_missing_description(self):
         with self.assertRaises(ValueError):
             check_header("---\nname: mobile-racing-art\n---\n")
+
+
+class LookGateTests(unittest.TestCase):
+    BRIEF = "# Car\n\n## Must read at phone size\n\n- [ ] one\n- [ ] two\n- [ ] three\n"
+
+    def test_vehicle_brief_names_what_must_be_seen(self):
+        check_look(self.BRIEF)
+        for broken in ("# Car\n", self.BRIEF.replace("- [ ] three\n", ""),
+                       "# Car\n- [ ] one\n- [ ] two\n- [ ] three\n"):
+            with self.assertRaises(ValueError):
+                check_look(broken)
 
 
 if __name__ == "__main__":

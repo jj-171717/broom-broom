@@ -6,6 +6,10 @@
 - Treat AI reconstructions and scans as reference research only. Never import generated geometry as a shortcut. Measure how long one corrected wheel arch takes before automating the other three. Review the [tool comparison](research.md) for limitations.
 - Name every panel, glass insert, lamp and hub. Design sections from measurements. Script repeated rim sectors, UV checks and pivot reports. A procedural solid works for a barrier. A compound shoulder benefits from hand-placed sections.
 
+## Likeness before detail
+
+Block out the body as solid black and flat clay first, at 160 px wide, beside the reference at the same camera angle. Tick each brief feature only if someone who has not seen the brief could name it. Redo proportions before adding seams, interiors or textures. Clean measurements on a shape nobody recognises are a fail.
+
 ## Build in metres
 
 1. In Sculta set units("m"), Z up. Lay out [hard points](../briefs/coupe.md) in a dimension table. A 255/40 R19 tyre has diameter 19 × 25.4 + 2 × 255 × .40 = 686.6 mm unloaded. Set hub height from the loaded radius. At 1.60 m track the outer sidewalls span 1.855 m. Sweep steering and bump volumes before drawing the arches.

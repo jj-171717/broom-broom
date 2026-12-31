@@ -70,8 +70,16 @@ def check_links(path):
         require(destination.is_relative_to(ROOT) and destination.is_file(), f"Broken {target}")
 
 
+def check_look(brief):
+    parts = brief.split("## Must read at phone size\n", 1)
+    require(len(parts) == 2, "Vehicle brief needs a phone-size look list")
+    features = re.findall(r"^- \[[ x]\] ", parts[1].split("\n## ")[0], re.M)
+    require(len(features) >= 3, "Name at least three features that must read")
+
+
 def validate():
     check_header((ROOT / "SKILL.md").read_text())
+    check_look((ROOT / "briefs" / "coupe.md").read_text())
     for path in ROOT.rglob("*"):
         if ".git" in path.parts or "raw" in path.parts:
             continue
