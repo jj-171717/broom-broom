@@ -14,3 +14,10 @@ Use the [layout brief](../briefs/interface.md). One example system uses graphite
 **Transition contract.** One controller owns destination, focus and raycasts. Disable outgoing input immediately, consume stray taps in a modal blocker and enable only the settled destination. Reversal begins at current alpha. Discard completions from older requests. Animate UI with unscaled time, honour pause separately for race logic. On reduced motion, settle the current target immediately, end camera moves and keep status visible. Re-enabling motion must not replay old transitions.
 
 **Touch test.** Use a full-screen overlay root with an inset child. Divide Screen.safeArea min/max by screen width and height for anchors, zero offsets, refresh on bounds or inset change. Keep scenery full bleed. Bind each held action to its pointer ID. Release on cancel, focus loss and disable. Provide left-handed positions and separate steering from menu navigation. Test 16:9, 20:9 and 4:3, both notch sides, two held fingers, scaled text, long names and three-digit speeds. Tap Race ten times, interrupt halfway, toggle motion and background the app. Expect one load, one active screen, no stuck throttle and no hidden blocker.
+
+## Browser prototype
+
+[Prototype](../ui/index.html) covers garage, loading, race and results. `node scripts/test_ui.js` (Playwright) checks
+touch targets, ten taps, back during load, focus loss, retry, paint preview, reduced motion and a slow picture at four
+phone sizes. The slow-picture check exists because the title once changed while the old car was still showing.
+This is browser evidence only, not Unity uGUI or a phone.

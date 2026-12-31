@@ -1,0 +1,162 @@
+[
+ {
+  "phone": "360x640",
+  "check": "layoutFits",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "rapidTaps",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "backDuringLoad",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "focusLoss",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "retry",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "paintPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "reducedMotion",
+  "outcome": "pass"
+ },
+ {
+  "phone": "360x640",
+  "check": "slowPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "layoutFits",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "rapidTaps",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "backDuringLoad",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "focusLoss",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "retry",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "paintPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "reducedMotion",
+  "outcome": "pass"
+ },
+ {
+  "phone": "390x844",
+  "check": "slowPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "layoutFits",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "rapidTaps",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "backDuringLoad",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "focusLoss",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "retry",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "paintPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "reducedMotion",
+  "outcome": "pass"
+ },
+ {
+  "phone": "430x932",
+  "check": "slowPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "layoutFits",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "rapidTaps",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "backDuringLoad",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "focusLoss",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "retry",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "paintPreview",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "reducedMotion",
+  "outcome": "pass"
+ },
+ {
+  "phone": "844x390",
+  "check": "slowPreview",
+  "outcome": "pass"
+ }
+]
