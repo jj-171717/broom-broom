@@ -15,6 +15,8 @@ description: Use when designing, implementing or reviewing realistic street-raci
 
 | Task | Open | Gate |
 |---|---|---|
+| Match a shown car | [Method](references/modeling-method.md) · [Alpine guide](references/alpine-restomod.md) | Overlay follows the reference |
+| Split the work | [Team](references/team.md) | One writer per file, renders in turn |
 | Shape and import | [Vehicle](references/vehicle.md) | Measured wheel fit and clean reflection sweep |
 | Paint and optics | [Materials](references/materials.md) | Readable in shade and glare |
 | Route | [Environment](references/environment.md) | Exit readable before commitment |

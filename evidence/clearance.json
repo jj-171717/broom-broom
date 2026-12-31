@@ -47,7 +47,7 @@
    "steer_deg": -32,
    "obstacle": "flare_fr",
    "state": "CLEAR",
-   "gap_m": 0.0204
+   "gap_m": 0.0164
   },
   "failures": []
  }

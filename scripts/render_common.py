@@ -1,5 +1,5 @@
 """Blender helpers shared by the car and road renders. Run inside Blender only."""
-import math
+import os
 from pathlib import Path
 
 import bpy
@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def reset(samples, size):
+    if os.environ.get("DRAFT"):
+        samples, size = max(1, samples // 4), (size[0] // 2, size[1] // 2)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
@@ -93,3 +95,30 @@ def shoot(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.context.scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
+
+
+def sky_image(path, turn, strength):
+    sky = bpy.data.worlds.new("sky")
+    bpy.context.scene.world = sky
+    sky.use_nodes = True
+    nodes, links = sky.node_tree.nodes, sky.node_tree.links
+    picture = nodes.new("ShaderNodeTexEnvironment")
+    picture.image = bpy.data.images.load(str(path))
+    mapping = nodes.new("ShaderNodeMapping")
+    mapping.inputs["Rotation"].default_value[2] = turn
+    source = nodes.new("ShaderNodeTexCoord")
+    links.new(source.outputs["Generated"], mapping.inputs["Vector"])
+    links.new(mapping.outputs["Vector"], picture.inputs["Vector"])
+    links.new(picture.outputs["Color"], nodes["Background"].inputs["Color"])
+    nodes["Background"].inputs["Strength"].default_value = strength
+
+
+def clearcoat(items):
+    for item in items:
+        for slot in getattr(item, "material_slots", []):
+            if not slot.material.name.startswith("Body paint"):
+                continue
+            shader = slot.material.node_tree.nodes["Principled BSDF"]
+            shader.inputs["Coat Weight"].default_value = 1.0
+            shader.inputs["Coat Roughness"].default_value = 0.04
+            shader.inputs["Roughness"].default_value = 0.32

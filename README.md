@@ -8,6 +8,14 @@ A Codex skill for directing and implementing original Unity 6 URP street racers 
 
 ![Cinder S in four Sculta views](sample/preview.png)
 
+## Cars and method
+
+![Alpine widebody restomod](sample/alpine/hero.jpg)
+
+[Alpine reference and step-by-step guide](references/alpine-restomod.md) · [Match-a-reference method](references/modeling-method.md) · [Modeling team](references/team.md)
+
+Four cars (Vesper R, Kronen CS, Hansa Touring, Alpine) build from [one shared kit](models/kit/defs.sculta) with `python3 -B scripts/build_cars.py`.
+
 ## Install
 
 Use a fresh destination and Python 3.10+ for checks. The repository is named broom-broom. The skill directory must match its activation name.

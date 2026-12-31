@@ -8,3 +8,4 @@ lace = 0
 studs = 28
 seat_color = (0.11,0.125,0.145)
 mirror_drop = 0.055
+body_keep = 0.30

@@ -30,10 +30,9 @@ def place(name, position, scale=1.0, turn=0.0):
 
 
 def winter_light():
-    rig.world((0.66, 0.73, 0.85), 1.05)
-    bpy.context.scene.view_settings.exposure = 0.3
+    rig.sky_image(rig.ROOT / "renders" / "hdri" / "snowy_field_2k.hdr", 0.6, 1.1)
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy, sun.color, sun.angle = 4.2, (1.0, 0.93, 0.82), 0.08
+    sun.energy, sun.color, sun.angle = 2.2, (1.0, 0.93, 0.82), 0.08
     item = bpy.data.objects.new("sun", sun)
     item.rotation_euler = (0.85, 0.15, 0.75)
     bpy.context.scene.collection.objects.link(item)
@@ -52,7 +51,7 @@ if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:]
     stage()
     car = args[1] if len(args) > 1 else "alpine"
-    rig.import_car(car)
+    rig.clearcoat(rig.import_car(car))
     for shot, (position, target, lens) in SHOTS.items():
         rig.camera(position, target, lens)
         rig.shoot(Path(args[0]) / f"{car}_{shot}_winter.png")

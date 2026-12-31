@@ -39,3 +39,9 @@ def flank(st,side,drop,r) = tube([(side*(w+0.003),-p,s-drop) for (p,w,b,s,h,c) i
 def cut_line(points,side) = tube([(side*x,y,z) for (x,y,z) in points],r=0.005) | trim()
 def liner(side,y,r) = cyl(r,0.008,segs=seg,axis="x") | move(side*0.435,y,wheel_z+0.004) | intersect(box(0.1,1.2,0.8,at=(side*0.435,y,0.53))) | mat("Arch liner",color=(0.02,0.022,0.026),roughness=0.95)
 def pipe_end(x,y,z) = cyl(0.045,0.09,segs=24,axis="y") | move(x,y,z) | chrome()
+
+# Glass-lensed lamp: bright reflector, fluted lens bars, clear cover and a small emitter.
+def reflector(x,y,z,r) = cyl(r*0.95,0.012,segs=seg,axis="y") | move(x,y+0.004,z) | chrome()
+def flutes(x,y,z,r) = union([box(0.004,0.006,2*sqrt(r*r*0.8-pow(i*r*0.2,2)),at=(x+i*r*0.2,y-0.008,z)) for i in range(-4,5)]) | chrome()
+def cover(x,y,z,r) = ellipsoid(r*0.94,0.030,r*0.94,segs=seg,rings=seg//2) | move(x,y-0.006,z) | mat("Lamp cover",color=(0.75,0.82,0.90),roughness=0.04,alpha=0.22)
+def emitter(x,y,z,r) = sphere(r*0.22,segs=16) | move(x,y-0.012,z) | lit((1.0,0.93,0.80),1.2)

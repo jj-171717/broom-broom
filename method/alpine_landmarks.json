@@ -1,0 +1,25 @@
+{
+ "note": "Pixel positions read from three private reference photos (1200x1396 crops, not committed). Car frame: x right in Blender, p forward, z up, metres.",
+ "image_size": [1200, 1396],
+ "fixed": {"wheelbase": 2.4},
+ "priors": {
+  "track": [0.82, 0.08], "wheel_r": [0.35, 0.03],
+  "lamp": [[0.58, -2.0, 0.66], 0.15], "aux": [[0.46, -2.05, 0.45], 0.15],
+  "emblem": [[0.0, -2.08, 0.50], 0.15], "mirror": [[0.62, -0.60, 1.02], 0.3],
+  "tail_lamp": [[0.45, 2.30, 0.60], 0.25], "plate": [[0.0, 2.45, 0.50], 0.2],
+  "roof": [[0.0, 0.55, 1.28], 0.2], "ski_tip": [[0.28, -0.40, 1.60], 0.4]
+ },
+ "views": {
+  "front34": {"pose": [-4.2, -5.0, 1.5], "points": {
+    "-hub_f": [487, 1075], "-hub_r": [125, 1048], "-ground_f": [490, 1188], "-ground_r": [122, 1134],
+    "-lamp": [670, 1003], "+lamp": [1062, 998], "-aux": [729, 1092], "+aux": [1043, 1082],
+    "emblem": [905, 1060], "+mirror": [782, 888]}},
+  "rearside": {"pose": [4.5, 6.0, 1.6], "points": {
+    "+hub_f": [185, 1012], "+hub_r": [515, 1050], "+ground_f": [192, 1086], "+ground_r": [530, 1146],
+    "+tail_lamp": [833, 1040], "plate": [1010, 1058], "+mirror": [330, 882], "roof": [600, 815],
+    "+ski_tip": [608, 733], "-ski_tip": [556, 728]}},
+  "front": {"pose": [0.0, -8.0, 1.3], "points": {
+    "-lamp": [296, 971], "+lamp": [874, 971], "-aux": [354, 1072], "+aux": [815, 1072],
+    "emblem": [585, 1046], "+mirror": [845, 767]}}
+ }
+}

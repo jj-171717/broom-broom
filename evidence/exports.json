@@ -66,25 +66,25 @@
   "objects": 74
  },
  "alpine_lod0": {
-  "triangles": 63174,
+  "triangles": 64976,
   "width_length_height_m": [
-   1.957,
-   4.576,
-   1.602
+   2.0,
+   4.689,
+   1.607
   ],
-  "lowest_point_m": 0.0,
+  "lowest_point_m": -0.0,
   "wheel_groups": 4,
-  "objects": 121
+  "objects": 130
  },
  "alpine_lod1": {
-  "triangles": 26598,
+  "triangles": 26548,
   "width_length_height_m": [
-   1.957,
-   4.576,
-   1.602
+   2.0,
+   4.689,
+   1.607
   ],
-  "lowest_point_m": 0.0,
+  "lowest_point_m": -0.0,
   "wheel_groups": 4,
-  "objects": 120
+  "objects": 129
  }
 }
